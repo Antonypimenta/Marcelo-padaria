@@ -83,13 +83,16 @@ body:not(.is-loading) .hero-lang{animation:in .9s var(--ease) 1.2s forwards}
 .sec.dark{background:var(--dark);color:#fff}
 .sec.light{background:var(--light);color:var(--dark)}
 .wrap{max-width:1040px;margin:0 auto;position:relative}
-.sec.dark::before{content:"";position:absolute;left:0;top:0;width:min(34vw,380px);height:26px;background:var(--red);border-radius:0 0 40px 0}
-.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px 40px;margin-top:48px}
+.swap{position:relative;height:0;z-index:3;pointer-events:none}
+.swap i{position:absolute;left:-6%;right:-6%;bottom:0;height:clamp(44px,9vw,90px);background:var(--dark);border-radius:50% 50% 0 0/100% 100% 0 0;transform-origin:50% 100%;transform:scaleY(calc(1 - var(--p,0)));will-change:transform}
+.swap.to-light i{background:var(--light)}
+.swap i::after{content:"";position:absolute;left:0;right:0;top:0;border-top:3px dotted var(--red);border-radius:50% 50% 0 0/100% 100% 0 0;height:100%;opacity:calc(1 - var(--p,0))}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 40px;margin-top:22px}
 .box.wide{grid-column:1/-1}
 .ttl{font-family:var(--serif);font-weight:700;line-height:1.05;font-size:clamp(2.2rem,6.4vw,3.7rem);margin-bottom:26px}
 .ttl.pill{display:inline-block;background:var(--red);color:#fff;padding:.08em .6em .16em;border-radius:99px}
 .sec>.wrap>.ttl.pill{margin-left:calc(var(--pad) * -1);border-radius:0 99px 99px 0;padding-left:var(--pad)}
-.box .ttl{font-size:clamp(1.7rem,4.6vw,2.4rem)}
+.box .ttl{font-size:clamp(1.7rem,4.6vw,2.4rem);margin-bottom:6px}
 .box .ttl.pill{font-size:clamp(1.4rem,3.6vw,1.9rem)}
 .badge{display:inline-block;vertical-align:middle;margin-left:10px;background:var(--red);color:#fff;font-family:var(--sans);font-weight:700;font-size:.8rem;letter-spacing:.02em;padding:6px 12px;border-radius:9px}
 .panel-card{background:#fff;color:var(--dark);border-radius:24px;padding:28px clamp(18px,3vw,34px)}
@@ -142,16 +145,19 @@ body:not(.is-loading) .hero-lang{animation:in .9s var(--ease) 1.2s forwards}
 
 /* Celular primeiro: o selo vai no canto, abaixo da lista; dentro de cartões branco, "pousa" na borda de cima */
 .list-wrap{flex-direction:column;gap:6px}
-.sec>.wrap>.list-wrap>.art,.box>.list-wrap>.art{align-self:flex-end;width:104px;margin:2px 0 0}
+.list-wrap{position:relative}
+.sec>.wrap>.list-wrap>.art{position:absolute;right:0;top:-96px;width:84px;margin:0}
+.box>.list-wrap>.art{position:absolute;right:0;top:-76px;width:70px;margin:0}
 .panel-card{position:relative}
+.panel-card>.list-wrap{position:static}
 .panel-card:has(>.list-wrap>.art){padding-top:34px}
 .panel-card>.list-wrap>.art{position:absolute;top:-66px;right:12px;width:116px;margin:0}
 .panel-card>.list-wrap:has(>.art) .row:first-child{padding-right:100px}
 .box:has(>.panel-card>.list-wrap>.art)>.ttl,.box:has(>.panel-card>.list-wrap>.art)>.brandhd .ttl{padding-right:124px}
 @media(min-width:760px){
   .list-wrap{flex-direction:row;gap:clamp(14px,3vw,44px)}
-  .sec>.wrap>.list-wrap>.art{position:sticky;top:calc(var(--nav) + 28px);align-self:flex-start;width:clamp(150px,19vw,250px);margin:0}
-  .box>.list-wrap>.art{width:clamp(120px,14vw,170px);align-self:flex-start;margin:0}
+  .sec>.wrap>.list-wrap>.art{right:auto;position:sticky;top:calc(var(--nav) + 28px);align-self:flex-start;width:clamp(150px,19vw,250px);margin:0}
+  .box>.list-wrap>.art{position:static;width:clamp(120px,14vw,170px);align-self:flex-start;margin:0}
   .panel-card:has(>.list-wrap>.art){padding-top:28px}
   .panel-card>.list-wrap>.art{position:static;width:clamp(130px,15vw,190px)}
   .panel-card>.list-wrap:has(>.art) .row:first-child{padding-right:0}
@@ -256,7 +262,7 @@ body.is-loading .wheel-wrap{visibility:hidden}
 @keyframes fade{from{opacity:.2}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .seal .ink{clip-path:none!important}.seal .disc{opacity:1!important;transform:none!important}.seal .ring circle{opacity:.9!important}.wisps{display:none}
+  .swap{display:none}.seal .ink{clip-path:none!important}.seal .disc{opacity:1!important;transform:none!important}.seal .ring circle{opacity:.9!important}.wisps{display:none}
   .rv,.hero-logo,h1,.tagline,.hero-lang{opacity:1!important;transform:none!important}
   .splash{display:none}
 }

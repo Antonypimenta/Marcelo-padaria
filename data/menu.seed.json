@@ -197,9 +197,9 @@
   {
    "id": "cremosas",
    "name": {
-    "pt": "Cremosas",
-    "en": "Creamy",
-    "es": "Cremosas"
+    "pt": "Cremosas Nescafé",
+    "en": "Nescafé Creamy Drinks",
+    "es": "Cremosas Nescafé"
    },
    "short": {
     "pt": "",
@@ -574,7 +574,7 @@
    "theme": "light",
    "layout": "list",
    "title": "pill",
-   "art": "bread",
+   "art": "",
    "box": true,
    "badge": null,
    "items": [

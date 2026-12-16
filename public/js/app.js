@@ -71,7 +71,7 @@ function render() {
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
 
   $('#navLinks').innerHTML = secs.map(({ main }) => `<a href="#sec-${esc(main.id)}" data-id="${esc(main.id)}">${esc(L(main.short) || L(main.name))}</a>`).join('');
-  $('#menu').innerHTML = secs.map(({ main, boxes }) => `
+  $('#menu').innerHTML = secs.map(({ main, boxes }, si) => `${si === 0 || secs[si - 1].main.theme !== main.theme ? `<div class="swap to-${main.theme}" aria-hidden="true"><i></i></div>` : ''}
     <section class="sec ${main.theme}" id="sec-${esc(main.id)}" data-id="${esc(main.id)}"><div class="wrap">
       ${title(main)}${body(main, main.theme, false)}
       ${boxes.length ? `<div class="boxes">${boxes.map((b) => `<div class="box ${b.layout === 'cards' ? 'wide' : ''}">${title(b)}${body(b, main.theme, true)}</div>`).join('')}</div>` : ''}
@@ -101,6 +101,15 @@ function observe() {
   document.querySelectorAll('.sec').forEach((sec) => sec.querySelectorAll('.rv').forEach((el, n) => { el.style.setProperty('--d', Math.min(n % 8, 7) * 0.07 + 's'); io.observe(el); }));
 }
 
+/* Troca de cor entre seções: a nova cor sobe em curva e vai achatando conforme a rolagem */
+function swaps() {
+  const vh = innerHeight;
+  document.querySelectorAll('.swap').forEach((w) => {
+    const top = w.getBoundingClientRect().top;
+    w.style.setProperty('--p', Math.min(1, Math.max(0, (vh - top) / (vh * 0.62))).toFixed(3));
+  });
+}
+
 function spy() {
   const y = scrollY + innerHeight * 0.35; let cur = null;
   document.querySelectorAll('.sec').forEach((s) => { if (s.offsetTop <= y) cur = s.dataset.id; });
@@ -113,6 +122,7 @@ function spy() {
   segs.forEach((a, i) => { const on = a.dataset.id === cur; a.classList.toggle('on', on); if (on) idx = i; });
   const num = String(idx + 1).padStart(2, '0'), nb = $('#wbNum');
   if (nb.textContent !== num) { nb.textContent = num; nb.classList.remove('flip'); void nb.offsetWidth; nb.classList.add('flip'); }
+  swaps();
   const max = document.documentElement.scrollHeight - innerHeight;
   $('#wbProg').style.strokeDashoffset = 1 - (max > 0 ? Math.min(1, scrollY / max) : 0);
 }
