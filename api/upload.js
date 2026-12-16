@@ -14,5 +14,7 @@ module.exports = async (req, res) => {
     if (!buf.length || buf.length > 3.2 * 1024 * 1024) return res.status(413).json({ error: 'Imagem muito grande.' });
     const name = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}.${EXT[type]}`;
     res.status(200).json({ url: await store.saveImage(buf, name, type) });
-  } catch (e) { console.error(e); res.status(500).json({ error: 'Falha ao enviar a imagem.' }); }
+  } catch (e) {
+    if (e.demo) return res.status(503).json({ error: 'Modo demonstração: o envio de fotos exige o Supabase configurado.' });
+    console.error(e); res.status(500).json({ error: 'Falha ao enviar a imagem.' }); }
 };

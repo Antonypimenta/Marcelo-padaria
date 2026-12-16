@@ -55,3 +55,4 @@ label input,label textarea{font-weight:400;text-transform:none;letter-spacing:0;
 .qr{display:flex;gap:20px;padding:0 16px 16px;align-items:center;flex-wrap:wrap}
 .qr canvas{width:200px;height:200px;border:1px solid var(--line);border-radius:12px}
 .qr>div{flex:1;min-width:240px;display:grid;gap:10px}
+.demo{background:#f3dcb0;color:#5a3a10;padding:10px 16px;font-size:.88rem;text-align:center}

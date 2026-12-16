@@ -19,12 +19,12 @@ function logout() { token = ''; sessionStorage.removeItem('tk'); $('#app').hidde
 async function start() {
   if (!token) return logout();
   try { M = await (await fetch('/api/menu')).json(); } catch { return toast('Falha ao carregar', true); }
-  $('#login').hidden = true; $('#app').hidden = false; setDirty(false); draw(); drawCfg();
+  $('#demoBar').hidden = !sessionStorage.getItem('demo'); $('#login').hidden = true; $('#app').hidden = false; setDirty(false); draw(); drawCfg();
 }
 
 $('#loginForm').onsubmit = async (e) => {
   e.preventDefault(); $('#loginErr').textContent = '';
-  try { token = (await call('/api/login', { method: 'POST', body: JSON.stringify({ password: $('#pw').value }) })).token; sessionStorage.setItem('tk', token); $('#pw').value = ''; start(); }
+  try { const lr = await call('/api/login', { method: 'POST', body: JSON.stringify({ password: $('#pw').value }) }); token = lr.token; sessionStorage.setItem('demo', lr.demo ? '1' : ''); sessionStorage.setItem('tk', token); $('#pw').value = ''; start(); }
   catch (err) { $('#loginErr').textContent = err.message; }
 };
 $('#logout').onclick = () => { if (!dirty || confirm('Há alterações não salvas. Sair mesmo assim?')) logout(); };
