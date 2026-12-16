@@ -1,29 +1,32 @@
 # Cardápio digital · Mais que Pão
 
-Cardápio moderno, em **Português / English / Español**, com **painel para o dono alterar preços, itens e traduções** sem mexer em código.
+Cardápio em **PT / EN / ES** com **painel de edição** (preços, itens, fotos, traduções, QR Code).
+Stack: HTML/JS puro + funções serverless (`/api`) · **Vercel** (hospedagem) · **Supabase** (dados e fotos).
 
 - Cardápio: `/`  ·  Painel: `/admin`
-- Zero dependências (só Node 18+). Dados ficam em `storage/menu.json`.
 
-## Rodar
+## Demo local (sem Supabase)
 ```bash
-ADMIN_PASSWORD="sua-senha-forte" npm start   # http://localhost:3000
+ADMIN_PASSWORD="demo123" npm start     # http://localhost:3000
 ```
-Sem `ADMIN_PASSWORD` usa `padaria123` (só para testes — **troque antes de publicar**).
+Sem variáveis do Supabase, grava em `storage/` (só para desenvolvimento).
 
-## Variáveis
-| Variável | Para quê |
+## Implantar para um cliente
+1. **Supabase** (projeto do cliente): SQL Editor → rodar `supabase/setup.sql` (cria a tabela `menu` e o bucket público `menu-images`).
+2. Copiar de *Project Settings → API*: **Project URL** e **service_role key**.
+3. **Vercel**: importar este repositório e definir as variáveis:
+
+| Variável | Valor |
 |---|---|
-| `ADMIN_PASSWORD` | senha do painel |
-| `SESSION_SECRET` | (opcional) segredo da sessão |
-| `DATA_DIR` | pasta do `menu.json` (use um disco persistente na hospedagem) |
-| `PORT` | porta (padrão 3000) |
+| `SUPABASE_URL` | Project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | service_role key (**secreta**, só no servidor) |
+| `ADMIN_PASSWORD` | senha do painel do cliente |
+| `SESSION_SECRET` | texto aleatório longo (opcional) |
 
-## Publicar
-Qualquer hospedagem Node com **disco persistente** (Render, Railway, Fly.io, VPS): comando `npm start`, e aponte `DATA_DIR` para o disco. Sem disco persistente as edições se perdem a cada deploy.
+4. Deploy → abrir `/admin`, entrar, conferir os preços, gerar o **QR Code** com o domínio final.
+5. Na primeira leitura o cardápio inicial é gravado no banco automaticamente.
 
-## No painel
-Editar preço na hora · marcar **Esgotado** · reordenar · nome/descrição em 3 idiomas · opções de tamanho com preços · **reajuste em %** de todos os preços · dados da loja (Instagram, WhatsApp, endereço, horário). Se uma tradução estiver vazia, o cardápio mostra o português.
+Segurança: a tabela tem RLS ligado sem policies; o navegador nunca fala direto com o Supabase. Leitura e escrita passam pelas funções, e a escrita exige login.
 
-## Conferir
-Os preços de **Combos, Acompanhamentos e Hambúrguer/Hot Dog** foram associados aos itens por inferência a partir do Canva; confira no painel.
+## Personalizar para outro cliente
+Edite `data/menu.seed.json` (cardápio inicial), cores em `public/css/app.css` (`:root`) e o nome em `public/index.html`.

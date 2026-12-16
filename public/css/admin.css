@@ -47,3 +47,11 @@ main{max-width:980px;margin:0 auto;padding:16px}
 .toast.on{opacity:1;translate:-50% 0}.toast.bad{background:var(--red)}
 @media(max-width:640px){.line{flex-wrap:wrap}.line .nm{flex-basis:100%}.price{flex:1}.opt-row{grid-template-columns:1fr 1fr}}
 label input,label textarea{font-weight:400;text-transform:none;letter-spacing:0;color:var(--brown)}
+
+.photo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.photo img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.photo span{width:84px;height:84px;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;font-size:.75rem;color:var(--muted)}
+.photo label.btn{display:inline-block;text-transform:none;letter-spacing:0;color:var(--brown);font-size:.88rem}
+.qr{display:flex;gap:20px;padding:0 16px 16px;align-items:center;flex-wrap:wrap}
+.qr canvas{width:200px;height:200px;border:1px solid var(--line);border-radius:12px}
+.qr>div{flex:1;min-width:240px;display:grid;gap:10px}

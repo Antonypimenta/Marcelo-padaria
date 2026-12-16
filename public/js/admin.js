@@ -62,6 +62,9 @@ function item(c, i) {
       <div class="tri">${LANGS.map(([l, n]) => `<label>${n}<input data-f="name.${l}" value="${esc(i.name[l])}"></label>`).join('')}</div>
       <div class="sub">Descrição / ingredientes</div>
       <div class="tri">${LANGS.map(([l, n]) => `<label>${n}<textarea data-f="desc.${l}">${esc(i.desc[l])}</textarea></label>`).join('')}</div>
+      <div class="photo">${i.image ? `<img src="${esc(i.image)}" alt="">` : '<span>Sem foto</span>'}
+        <label class="btn">📷 ${i.image ? 'Trocar foto' : 'Enviar foto'}<input type="file" accept="image/*" data-up hidden></label>
+        ${i.image ? '<button class="btn danger" data-a="delimg">Remover foto</button>' : ''}</div>
       <label class="sw"><input type="checkbox" data-f="featured" ${i.featured ? 'checked' : ''}> ★ Destacar este item</label>
       <div class="sub">Opções com preços diferentes (ex.: tamanhos). Se usar, o preço único é ignorado.</div>
       ${i.options.map((p, n) => `<div class="opt-row" data-o="${n}">${LANGS.map(([l]) => `<input data-of="label.${l}" value="${esc(p.label[l])}" placeholder="${l.toUpperCase()}">`).join('')}<input data-of="price" inputmode="decimal" value="${p.price != null ? p.price.toFixed(2).replace('.', ',') : ''}" placeholder="0,00"><button class="mini" data-a="delopt">✕</button></div>`).join('')}
@@ -99,11 +102,12 @@ $('#cats').addEventListener('click', (e) => {
   const cat = b.closest('.cat'); const c = cat && getC(cat);
   if (a === 'cup' || a === 'cdown') move(M.categories, M.categories.indexOf(c), a === 'cup' ? -1 : 1);
   else if (a === 'cdel') { if (!confirm(`Excluir a categoria "${c.name.pt}" e todos os ${c.items.length} itens?`)) return; M.categories.splice(M.categories.indexOf(c), 1); }
-  else if (a === 'additem') { const i = { id: uid(), name: blankT(), desc: blankT(), price: null, options: [], available: true, featured: false }; c.items.push(i); openIds.add(i.id); }
+  else if (a === 'additem') { const i = { id: uid(), name: blankT(), desc: blankT(), price: null, image: '', options: [], available: true, featured: false }; c.items.push(i); openIds.add(i.id); }
   else { const [, i] = getI(b);
     if (a === 'more') openIds.has(i.id) ? openIds.delete(i.id) : openIds.add(i.id);
     else if (a === 'up' || a === 'down') move(c.items, c.items.indexOf(i), a === 'up' ? -1 : 1);
     else if (a === 'del') { if (!confirm(`Excluir "${i.name.pt || 'item'}"?`)) return; c.items.splice(c.items.indexOf(i), 1); }
+    else if (a === 'delimg') i.image = '';
     else if (a === 'addopt') i.options.push({ label: blankT(), price: null });
     else if (a === 'delopt') i.options.splice(+b.closest('.opt-row').dataset.o, 1); }
   setDirty(true); const y = scrollY; draw(); scrollTo(0, y);
@@ -122,3 +126,34 @@ function filter() {
 }
 $('#find').oninput = filter;
 start();
+
+// ---- Upload de foto (reduz no navegador antes de enviar) ----
+async function shrink(file, max = 900) {
+  const bmp = await createImageBitmap(file); const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.82));
+}
+$('#cats').addEventListener('change', async (e) => {
+  const t = e.target; if (!('up' in t.dataset) || !t.files[0]) return;
+  const [, i] = getI(t); toast('Enviando foto…');
+  try {
+    const blob = await shrink(t.files[0]);
+    const data = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.readAsDataURL(blob); });
+    i.image = (await call('/api/upload', { method: 'POST', body: JSON.stringify({ data, type: 'image/jpeg' }) })).url;
+    openIds.add(i.id); setDirty(true); draw(); toast('Foto enviada. Clique em Salvar para publicar.');
+  } catch (err) { toast(err.message || 'Falha no envio', true); }
+});
+
+// ---- QR Code ----
+function drawQR() {
+  const url = $('#qrUrl').value.trim() || location.origin + '/';
+  const q = qrcode(0, 'M'); q.addData(url); q.make();
+  const n = q.getModuleCount(), px = 1024, m = 4, cell = Math.floor(px / (n + m * 2)), size = cell * (n + m * 2);
+  const c = $('#qrCanvas'); c.width = c.height = size; const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = '#3b2416';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect((k + m) * cell, (r + m) * cell, cell, cell);
+}
+$('#qrUrl').value = location.origin + '/'; $('#qrUrl').addEventListener('input', drawQR); drawQR();
+$('#qrDown').onclick = () => { const a = document.createElement('a'); a.download = 'qrcode-cardapio.png'; a.href = $('#qrCanvas').toDataURL('image/png'); a.click(); };
+$('#qrPrint').onclick = () => { const w = open('', '_blank'); w.document.write(`<title>QR Code</title><body style="text-align:center;font-family:sans-serif;padding:40px"><h1>Cardápio</h1><p>Aponte a câmera do celular</p><img src="${$('#qrCanvas').toDataURL()}" style="width:420px"><script>onload=()=>print()<\/script>`); w.document.close(); };

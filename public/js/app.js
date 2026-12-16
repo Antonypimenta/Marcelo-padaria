@@ -42,11 +42,12 @@ function render() {
 function item(i, n, t) {
   const off = !i.available;
   const price = i.price != null && !i.options.length ? `<span class="dots"></span><span class="pr">${brl(i.price)}</span>` : '';
-  return `<article class="item${off ? ' off' : ''}" style="animation-delay:${Math.min(n, 8) * 40}ms">
-    <div class="row"><span class="nm">${esc(L(i.name))}${off ? `<span class="tag">${t.soldout}</span>` : i.featured ? `<span class="tag">★ ${t.featured}</span>` : ''}</span>${price}</div>
+  const img = i.image ? `<img class="thumb" src="${esc(i.image)}" alt="${esc(L(i.name))}" loading="lazy">` : '';
+  return `<article class="item${off ? ' off' : ''}${i.image ? ' has-img' : ''}" style="animation-delay:${Math.min(n, 8) * 40}ms">
+    ${img}<div class="body"><div class="row"><span class="nm">${esc(L(i.name))}${off ? `<span class="tag">${t.soldout}</span>` : i.featured ? `<span class="tag">★ ${t.featured}</span>` : ''}</span>${price}</div>
     ${L(i.desc) ? `<p class="ds">${esc(L(i.desc))}</p>` : ''}
     ${i.options.length ? `<div class="opts">${i.options.map((o) => `<div class="opt"><span>${esc(L(o.label))}</span><span class="dots"></span><span class="pr">${o.price != null ? brl(o.price) : ''}</span></div>`).join('')}</div>` : ''}
-  </article>`;
+  </div></article>`;
 }
 
 function spy() {

@@ -38,11 +38,19 @@
         <small>Use negativo para reduzir. Arredonda em centavos. Confira antes de salvar.</small>
       </div>
     </details>
+    <details class="card"><summary>📱 QR Code do cardápio</summary>
+      <div class="qr">
+        <canvas id="qrCanvas"></canvas>
+        <div><label>Endereço do cardápio<input id="qrUrl"></label>
+          <p><small>Confira se é o endereço final do site. Imprima e cole nas mesas e no balcão.</small></p>
+          <button id="qrDown" class="btn primary">Baixar PNG</button> <button id="qrPrint" class="btn">Imprimir</button></div>
+      </div></details>
     <div class="tools"><input id="find" type="search" placeholder="Buscar item…"><button id="addCat" class="btn">+ Nova categoria</button></div>
     <div id="cats"></div>
   </main>
 </div>
 <div id="toast" class="toast"></div>
+<script src="/js/vendor/qrcode.js"></script>
 <script src="/js/admin.js"></script>
 </body>
 </html>
