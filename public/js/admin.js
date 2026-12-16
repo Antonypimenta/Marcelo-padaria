@@ -7,7 +7,7 @@ const UP = '<svg class="ar" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>'
 const uid = () => 'x' + Math.random().toString(36).slice(2, 9);
 const blankT = () => ({ pt: '', en: '', es: '' });
 function toast(msg, bad) { const t = $('#toast'); t.textContent = msg; t.className = 'toast on' + (bad ? ' bad' : ''); clearTimeout(toast.h); toast.h = setTimeout(() => (t.className = 'toast'), 2600); }
-function setDirty(v) { dirty = v; $('#save').disabled = !v; $('#state').textContent = v ? 'Alterações não salvas' : 'Tudo salvo'; $('#state').classList.toggle('dirty', v); clearTimeout(setDirty.h); setDirty.h = setTimeout(() => drawDash(false), 220); }
+function setDirty(v) { dirty = v; $('#save').disabled = !v; $('#state').textContent = v ? 'Alterações não salvas' : 'Tudo salvo'; $('#state').classList.toggle('dirty', v); clearTimeout(setDirty.h); setDirty.h = setTimeout(drawDash, 220); }
 
 async function call(path, opt = {}) {
   const r = await fetch(path, { ...opt, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token } });
@@ -20,12 +20,12 @@ function logout() { token = ''; sessionStorage.removeItem('tk'); $('#app').hidde
 async function start() {
   if (!token) return logout();
   try { M = await (await fetch('/api/menu')).json(); } catch { return toast('Falha ao carregar', true); }
-  $('#demoBar').hidden = !sessionStorage.getItem('demo'); $('#login').hidden = true; $('#app').hidden = false; setDirty(false); draw(true); drawCfg(); drawDash(true); spy();
+  $('#demoBar').hidden = !sessionStorage.getItem('demo'); $('#login').hidden = true; $('#app').hidden = false; setDirty(false); draw(); drawCfg(); drawDash(); spy();
 }
 
 $('#loginForm').onsubmit = async (e) => {
   e.preventDefault(); $('#loginErr').textContent = '';
-  try { const lr = await call('/api/login', { method: 'POST', body: JSON.stringify({ password: $('#pw').value }) }); token = lr.token; sessionStorage.setItem('demo', lr.demo ? '1' : ''); sessionStorage.setItem('tk', token); $('#pw').value = ''; $('#login').classList.add('out'); setTimeout(() => { $('#login').classList.remove('out'); start(); }, 450); }
+  try { const lr = await call('/api/login', { method: 'POST', body: JSON.stringify({ password: $('#pw').value }) }); token = lr.token; sessionStorage.setItem('demo', lr.demo ? '1' : ''); sessionStorage.setItem('tk', token); $('#pw').value = ''; start(); }
   catch (err) { $('#loginErr').textContent = err.message; }
 };
 $('#logout').onclick = () => { if (!dirty || confirm('Há alterações não salvas. Sair mesmo assim?')) logout(); };
@@ -76,8 +76,8 @@ function item(c, i) {
 }
 
 const sel = (k, label, opts, c) => `<label>${label}<select data-cf="${k}">${opts.map(([v, n]) => `<option value="${v}"${(c[k] || '') === v ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
-function draw(an) {
-  $('#cats').innerHTML = M.categories.map((c, ci) => `<section class="cat${an ? ' an' : ''}" ${an ? `style="--n:${ci}" ` : ''}data-c="${c.id}" id="c-${c.id}">
+function draw() {
+  $('#cats').innerHTML = M.categories.map((c, ci) => `<section class="cat" data-c="${c.id}" id="c-${c.id}">
     <div class="cat-h"><input class="nm" data-cf="name.pt" value="${esc(c.name.pt)}" placeholder="Categoria (PT)">
       <input class="nm" data-cf="name.en" value="${esc(c.name.en)}" placeholder="Category (EN)">
       <input class="nm" data-cf="name.es" value="${esc(c.name.es)}" placeholder="Categoría (ES)">
@@ -124,7 +124,7 @@ $('#cats').addEventListener('click', (e) => {
     else if (a === 'delopt') i.options.splice(+b.closest('.opt-row').dataset.o, 1); }
   setDirty(true); const y = scrollY; draw(); scrollTo(0, y);
 });
-$('#addCat').onclick = () => { M.categories.push({ id: uid(), name: blankT(), short: blankT(), desc: blankT(), theme: 'light', layout: 'list', title: 'pill', art: '', box: false, badge: null, items: [] }); setDirty(true); draw(); drawDash(false); setTimeout(() => scrollToEl('c-' + M.categories.at(-1).id), 30); };
+$('#addCat').onclick = () => { M.categories.push({ id: uid(), name: blankT(), short: blankT(), desc: blankT(), theme: 'light', layout: 'list', title: 'pill', art: '', box: false, badge: null, items: [] }); setDirty(true); draw(); drawDash(); setTimeout(() => scrollToEl('c-' + M.categories.at(-1).id), 30); };
 $('#applyPct').onclick = () => {
   const p = parseFloat($('#pct').value); if (!Number.isFinite(p) || !p) return;
   if (!confirm(`Alterar TODOS os preços em ${p}%?`)) return;
@@ -139,29 +139,18 @@ function filter() {
 $('#find').oninput = () => { filter(); if ($('#find').value.trim() && scrollY < $('#itens').offsetTop - 120) scrollToEl('itens'); };
 
 // ---- Visão geral / painel lateral ----
-const ART = ['bread', 'cup', 'sandwich', 'steam-cup'];
 const money = (v) => (v == null ? '' : 'R$ ' + v.toFixed(2).replace('.', ','));
-const lowest = (i) => { const o = i.options.map((x) => x.price).filter((x) => x != null); return o.length ? Math.min(...o) : i.price; };
-function countUp(el, to) {
-  const t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
-}
-function drawDash(an) {
+function drawDash() {
   if (!M) return;
   const cats = M.categories, items = cats.flatMap((c) => c.items), out = items.filter((i) => !i.available), pics = items.filter((i) => i.image);
   const h = new Date().getHours();
   $('#hello').textContent = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + ', Marcelo';
-  const st = (n) => (an ? ` an" style="--n:${n}` : '');
-  const stats = [['Categorias', cats.length], ['Itens', items.length], ['Esgotados', out.length], ['Com foto', pics.length]];
-  $('#stats').innerHTML = stats.map(([n, v], k) => `<div class="stat${st(k + 1)}"><b data-to="${v}">${an ? 0 : v}</b><small>${n}</small></div>`).join('');
-  if (an) document.querySelectorAll('#stats b').forEach((b) => countUp(b, +b.dataset.to));
-  $('#catCards').innerHTML = cats.map((c, ci) => {
-    const pic = c.items.find((i) => i.image), o = c.items.filter((i) => !i.available).length, a = ART[ci % ART.length];
-    return `<button class="dc${st(ci + 3)}" data-go="c-${c.id}"><div class="tile${pic ? '' : ' art'}">${pic ? `<img src="${esc(pic.image)}" alt="" loading="lazy">` : `<img class="${a === 'steam-cup' ? 'steam' : ''}" src="/img/art/${a}.png" alt="">`}</div><b>${esc(c.name.pt || 'Sem nome')}</b><small>${c.items.length} ${c.items.length === 1 ? 'item' : 'itens'}${o ? ` · <em>${o} esgotado${o > 1 ? 's' : ''}</em>` : ''}</small></button>`;
+  $('#stats').innerHTML = [['Categorias', cats.length], ['Itens', items.length], ['Esgotados', out.length], ['Com foto', pics.length]].map(([n, v]) => `<div class="stat"><b>${v}</b><small>${n}</small></div>`).join('');
+  $('#catCards').innerHTML = cats.map((c) => {
+    const o = c.items.filter((i) => !i.available).length;
+    return `<button class="dc" data-go="c-${c.id}"><b>${esc(c.name.pt || 'Sem nome')}</b><small>${c.items.length} ${c.items.length === 1 ? 'item' : 'itens'}${o ? ` · <em>${o} esgotado${o > 1 ? 's' : ''}</em>` : ''}</small></button>`;
   }).join('');
-  let feat = pics.filter((i) => i.featured); feat = feat.concat(pics.filter((i) => !i.featured)).slice(0, 4);
-  $('#featBox').hidden = !feat.length;
-  $('#featCards').innerHTML = feat.map((i, k) => `<button class="fc${st(k + 8)}" data-goi="${i.id}"><img src="${esc(i.image)}" alt="" loading="lazy"><span><b>${esc(i.name.pt || 'Item')}</b><small>${money(lowest(i))}</small></span></button>`).join('');
-  $('#sum').innerHTML = [['Categorias', cats.length], ['Itens no cardápio', items.length], ['Itens com foto', pics.length], ['Esgotados', out.length]].map(([n, v]) => `<li><i></i>${n}<b>${v}</b></li>`).join('');
+  $('#sum').innerHTML = [['Categorias', cats.length], ['Itens no cardápio', items.length], ['Itens com foto', pics.length], ['Esgotados', out.length]].map(([n, v]) => `<li>${n}<b>${v}</b></li>`).join('');
   $('#soldOut').innerHTML = out.length ? out.map((i) => `<div class="so"><span>${esc(i.name.pt || 'Item')}</span><button data-on="${i.id}">Reativar</button></div>`).join('') : '<p>Nenhum item esgotado.</p>';
 }
 function drawChips() {
@@ -169,10 +158,9 @@ function drawChips() {
 }
 function scrollToEl(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 document.addEventListener('click', (e) => {
-  const g = e.target.closest('[data-go]'), gi = e.target.closest('[data-goi]'), on = e.target.closest('[data-on]');
+  const g = e.target.closest('[data-go]'), on = e.target.closest('[data-on]');
   if (g) scrollToEl(g.dataset.go);
-  else if (gi) { openIds.add(gi.dataset.goi); const y = scrollY; draw(); scrollTo(0, y); setTimeout(() => scrollToEl('i-' + gi.dataset.goi), 30); }
-  else if (on) { const i = M.categories.flatMap((c) => c.items).find((x) => x.id === on.dataset.on); if (i) { i.available = true; setDirty(true); const y = scrollY; draw(); drawDash(false); scrollTo(0, y); toast('Item disponível novamente'); } }
+  else if (on) { const i = M.categories.flatMap((c) => c.items).find((x) => x.id === on.dataset.on); if (i) { i.available = true; setDirty(true); const y = scrollY; draw(); drawDash(); scrollTo(0, y); toast('Item disponível novamente'); } }
 });
 
 // ---- Menu lateral: realce da seção atual e progresso da rolagem ----
@@ -180,14 +168,7 @@ function spy() {
   if (!M || $('#app').hidden) return;
   const secs = ['visao', 'itens', 'padaria']; let cur = secs[0];
   secs.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 140) cur = id; });
-  const rail = $('#rail');
-  document.querySelectorAll('.rail-nav a[data-sec]').forEach((a) => {
-    const on = a.dataset.sec === cur; a.classList.toggle('on', on);
-    if (on) { rail.style.setProperty('--iy', a.offsetTop + 'px'); rail.style.setProperty('--ix', a.offsetLeft + 'px'); }
-  });
-  const max = document.documentElement.scrollHeight - innerHeight;
-  rail.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max) : 0);
-  document.body.classList.toggle('scrolled', scrollY > 8);
+  document.querySelectorAll('.rail-nav a[data-sec]').forEach((a) => a.classList.toggle('on', a.dataset.sec === cur));
   let act = null; document.querySelectorAll('#cats .cat').forEach((c) => { if (c.getBoundingClientRect().top <= 170) act = c.id; });
   document.querySelectorAll('#chips button').forEach((b) => { const on = b.dataset.go === act; if (on !== b.classList.contains('on')) { b.classList.toggle('on', on); if (on) { const bar = $('#chips'); bar.scrollTo({ left: b.offsetLeft - bar.clientWidth / 2 + b.clientWidth / 2, behavior: 'smooth' }); } } });
 }

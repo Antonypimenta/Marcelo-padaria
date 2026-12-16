@@ -85,7 +85,7 @@ function render() {
   const w = $('#whats'); w.hidden = !s.whatsapp; if (s.whatsapp) { w.innerHTML = wa + `<span>${ui.whats}</span>`; w.href = 'https://wa.me/' + s.whatsapp; }
   $('#hours').textContent = L(s.hours); $('#notice').textContent = L(s.notice);
   $('#copy').textContent = `© ${new Date().getFullYear()} ${s.name}`;
-  buildWheel(secs, ui);
+  buildEdge(secs, ui);
   observe(); spy();
 }
 
@@ -99,49 +99,40 @@ function observe() {
 }
 
 function spy() {
-  const y = scrollY + innerHeight * 0.35; let cur = null;
-  document.querySelectorAll('.sec').forEach((s) => { if (s.offsetTop <= y) cur = s.dataset.id; });
-  if ($('#contato').offsetTop <= y + innerHeight * 0.1) cur = 'contato';
+  const y = scrollY + innerHeight * 0.35, secs = [...document.querySelectorAll('.sec')], ct = $('#contato');
+  let cur = null, curEl = null;
+  secs.forEach((s) => { if (s.offsetTop <= y) { cur = s.dataset.id; curEl = s; } });
+  if (ct.offsetTop <= y + innerHeight * 0.1) { cur = 'contato'; curEl = ct; }
   document.querySelectorAll('#navLinks a').forEach((a) => {
     const on = a.dataset.id === cur; a.classList.toggle('on', on);
     if (on) { const box = $('#navLinks'); if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); }
   });
-  document.querySelectorAll('#wheel a').forEach((a) => a.classList.toggle('on', a.dataset.id === cur));
+  // atalhos da borda: seção ativa, progresso dentro dela e cor conforme o fundo
+  const p = curEl ? Math.max(0, Math.min(1, (y - curEl.offsetTop) / Math.max(1, curEl.offsetHeight))) : 0;
+  let seen = cur == null;
+  document.querySelectorAll('#edgeTicks i').forEach((t) => {
+    const on = t.dataset.id === cur; t.classList.toggle('on', on); t.classList.toggle('done', !on && !seen);
+    if (on) { t.style.setProperty('--sp', p.toFixed(3)); seen = true; } else if (seen) t.classList.remove('done');
+  });
+  document.querySelectorAll('#edgePanel a').forEach((a) => a.classList.toggle('on', a.dataset.id === cur));
+  const mid = scrollY + innerHeight / 2; let tone = 'light';
+  secs.forEach((s) => { if (s.offsetTop <= mid && mid < s.offsetTop + s.offsetHeight) tone = s.classList.contains('dark') ? 'dark' : 'light'; });
+  if (ct.offsetTop <= mid) tone = 'dark';
+  $('#edge').dataset.tone = tone;
 }
 
-/* ---------- Roda de atalhos (borda da tela) ---------- */
-function wrapLabel(txt, max = 11) {
-  const lines = []; let line = '';
-  txt.split(' ').forEach((w) => { if ((line + ' ' + w).trim().length > max && line) { lines.push(line); line = w; } else line = (line + ' ' + w).trim(); });
-  lines.push(line); return lines.slice(0, 3);
-}
-function buildWheel(secs, ui) {
+/* ---------- Atalhos na borda da tela ---------- */
+function buildEdge(secs, ui) {
   const items = secs.map(({ main }) => ({ id: main.id, href: '#sec-' + main.id, label: L(main.short) || L(main.name) })).concat([{ id: 'contato', href: '#contato', label: ui.contact }]);
-  const N = items.length, R = 168, r = 60, C = 170, span = 180 / N, gap = 2, rad = Math.PI / 180;
-  const P = (q, d) => `${(C + q * Math.cos(d * rad)).toFixed(1)} ${(C + q * Math.sin(d * rad)).toFixed(1)}`;
-  $('#wheel').innerHTML = items.map((it, i) => {
-    const b = 270 - i * span - gap / 2, a = 270 - (i + 1) * span + gap / 2, m = (a + b) / 2;
-    const [tx, ty] = [Math.cos(m * rad) * 11, Math.sin(m * rad) * 11];
-    const [lx, ly] = P(117, m).split(' ').map(Number);
-    const lines = wrapLabel(it.label.toUpperCase());
-    const text = `<text x="${lx}" y="${ly - (lines.length - 1) * 6.5}">${lines.map((l, k) => `<tspan x="${lx}" dy="${k ? 13 : 0}">${esc(l)}</tspan>`).join('')}</text>`;
-    return `<a href="${it.href}" data-id="${esc(it.id)}" class="c${i % 2}" style="--tx:${tx.toFixed(1)}px;--ty:${ty.toFixed(1)}px" aria-label="${esc(it.label)}">
-      <path d="M${P(R, a)} A${R} ${R} 0 0 1 ${P(R, b)} L${P(r, b)} A${r} ${r} 0 0 0 ${P(r, a)}Z"/>${text}</a>`;
-  }).join('');
-  $('#wheelBtn').setAttribute('aria-label', ui.shortcuts);
+  $('#edgeTicks').innerHTML = items.map((it) => `<i data-id="${esc(it.id)}"></i>`).join('');
+  $('#edgePanel').innerHTML = items.map((it, i) => `<a href="${it.href}" data-id="${esc(it.id)}" style="--i:${i}"><b>${String(i + 1).padStart(2, '0')}</b>${esc(it.label)}</a>`).join('');
+  $('#edgeBtn').setAttribute('aria-label', ui.shortcuts);
 }
-function wheel(open) {
-  $('#wheelWrap').classList.toggle('open', open); $('#wheelBack').classList.toggle('on', open);
-  $('#wheelBtn').setAttribute('aria-expanded', open);
-}
-$('#wheelBtn').addEventListener('click', () => wheel(!$('#wheelWrap').classList.contains('open')));
-$('#wheelBack').addEventListener('click', () => wheel(false));
-addEventListener('keydown', (e) => { if (e.key === 'Escape') wheel(false); });
-$('#wheel').addEventListener('click', (e) => {
-  const a = e.target.closest('a'); if (!a) return;
-  if (!$('#wheelWrap').classList.contains('open')) { e.preventDefault(); wheel(true); return; }
-  wheel(false);
-});
+function edge(open) { $('#edge').classList.toggle('open', open); $('#edgeBtn').setAttribute('aria-expanded', open); }
+$('#edgeBtn').addEventListener('click', () => edge(!$('#edge').classList.contains('open')));
+document.addEventListener('click', (e) => { if (!e.target.closest('#edge') || e.target.closest('#edgePanel a')) edge(false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') edge(false); });
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) { let ht; $('#edge').addEventListener('mouseenter', () => { clearTimeout(ht); edge(true); }); $('#edge').addEventListener('mouseleave', () => { ht = setTimeout(() => edge(false), 250); }); }
 let tick;
 addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(() => { spy(); if (scrollY < innerHeight) $('#heroBg').style.setProperty('--py', scrollY * 0.18 + 'px'); }); }, { passive: true });
 

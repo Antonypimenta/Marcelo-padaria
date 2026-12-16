@@ -16,27 +16,12 @@
 
 <!-- ENTRADA -->
 <section id="login" class="login" hidden>
-  <div class="lg-art" aria-hidden="true">
-    <img class="a a1" src="/img/art/bread.png" alt="">
-    <img class="a a2" src="/img/art/cup.png" alt="">
-    <img class="a a3" src="/img/art/sandwich.png" alt="">
-    <img class="a a4 steam" src="/img/art/steam-cup.png" alt="">
-  </div>
   <form id="loginForm" autocomplete="on">
-    <div class="ring">
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <circle class="orbit" cx="60" cy="60" r="58.4"/>
-        <circle class="track" cx="60" cy="60" r="55"/>
-        <circle class="prog" cx="60" cy="60" r="55"/>
-      </svg>
-      <img class="lg-logo" src="/img/logo.png" alt="Mais que Pão">
-    </div>
+    <img class="lg-logo" src="/img/logo.png" alt="Mais que Pão">
     <h1>Painel do cardápio</h1>
     <p class="lg-sub">Entre com a senha para editar preços e itens.</p>
-    <div class="pwbox">
-      <input id="pw" type="password" placeholder="Senha" autocomplete="current-password" required autofocus>
-      <button class="go" type="submit" aria-label="Entrar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </div>
+    <input id="pw" type="password" placeholder="Senha" autocomplete="current-password" required autofocus>
+    <button class="btn primary" type="submit">Entrar</button>
     <p id="loginErr" class="err" role="alert"></p>
   </form>
 </section>
@@ -46,7 +31,6 @@
   <aside class="rail" id="rail" aria-label="Navegação do painel">
     <a class="rail-logo" href="#visao" aria-label="Início"><img src="/img/favicon.png" alt=""></a>
     <nav class="rail-nav">
-      <i class="rail-ind" aria-hidden="true"></i>
       <a href="#visao" data-sec="visao"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Visão geral</span></a>
       <a href="#itens" data-sec="itens"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>Itens e preços</span></a>
       <a href="#padaria" data-sec="padaria"><svg viewBox="0 0 24 24"><path d="M4 10l1.4-5h13.2L20 10M4 10v9h16v-9M4 10c0 1.7 1.3 3 2.7 3s2.6-1.3 2.6-3c0 1.7 1.3 3 2.7 3s2.7-1.3 2.7-3c0 1.7 1.2 3 2.6 3S20 11.7 20 10"/></svg><span>Dados da padaria</span></a>
@@ -55,7 +39,6 @@
       <a href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg><span>Ver cardápio</span></a>
       <button id="logout" type="button"><svg viewBox="0 0 24 24"><path d="M10 4H6a1 1 0 00-1 1v14a1 1 0 001 1h4M15 8l4 4-4 4M19 12H9"/></svg><span>Sair</span></button>
     </div>
-    <b class="rail-prog" aria-hidden="true"><u></u></b>
   </aside>
 
   <div class="shell">
@@ -73,12 +56,8 @@
             <div><h1 id="hello">Olá, Marcelo</h1><p>Seu cardápio está no ar. Escolha o que editar hoje.</p></div>
             <div class="stats" id="stats"></div>
           </div>
-          <h2 class="h2">O que editar hoje</h2>
+          <h2 class="h2">Categorias</h2>
           <div class="dcs" id="catCards"></div>
-          <div id="featBox">
-            <h2 class="h2">Destaques da semana</h2>
-            <div class="fcs" id="featCards"></div>
-          </div>
         </section>
 
         <section id="itens" class="blk">
