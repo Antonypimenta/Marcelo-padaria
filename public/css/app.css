@@ -114,29 +114,68 @@ body:not(.is-loading) .hero-lang{animation:in .9s var(--ease) 1.2s forwards}
 .row.bullet::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--red);transform:translateY(-2px)}
 .row.off{opacity:.45}
 .row.off .nm{text-decoration:line-through}
-.art{flex:none;width:clamp(150px,24vw,320px);display:grid;gap:22px;justify-items:center;padding-top:6px;color:var(--dark)}
-.sec.dark .art{color:#f1f1f1}
-.panel-card .art,.sec .panel-card .art{width:clamp(96px,18vw,210px);gap:14px;color:var(--dark)}
-.sec>.wrap>.list-wrap{position:relative}
-.sec>.wrap>.list-wrap>.art{position:sticky;top:calc(var(--nav) + 28px);align-self:flex-start}
-.ill{width:100%;height:auto;overflow:visible;animation:bob 9s ease-in-out infinite}
-.ill+.ill{animation-delay:-4.5s;width:92%}
-.ill path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.ill .ac{stroke:var(--red)}
-.ill .fl{fill:var(--red);stroke:none;opacity:0}
-.ill .dr{opacity:0}
-.art.in .ill .dr{animation:dr 1.5s var(--ease) calc(min(var(--k),16) * 70ms) forwards}
-.art.in .ill .fl{animation:flin .8s ease calc(min(var(--k),16) * 70ms + .5s) forwards}
-.art.in .ill .st{animation:dr 1.5s var(--ease) calc(min(var(--k),16) * 70ms) forwards,steam 4.2s ease-in-out calc(1.8s + var(--k) * .25s) infinite}
-.art.in .ill .sp{animation:dr .8s var(--ease) calc(min(var(--k),16) * 70ms) forwards,spark 2.6s ease-in-out calc(1.6s + var(--k) * .3s) infinite}
-.ill .ly{animation:layer 3.6s ease-in-out calc(var(--i) * -.45s) infinite}
-.ill .sway{transform-box:fill-box;transform-origin:50% 100%;animation:swayw 6s ease-in-out calc(var(--s) * -3s) infinite}
-@keyframes dr{from{stroke-dashoffset:1;stroke-dasharray:1;opacity:1}to{stroke-dashoffset:0;stroke-dasharray:1;opacity:1}}
-@keyframes flin{to{opacity:1}}
-@keyframes steam{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-7px);opacity:.4}}
-@keyframes spark{0%,100%{opacity:1}50%{opacity:.15}}
-@keyframes layer{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes swayw{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+
+/* Selo: o desenho a nanquim dentro de um círculo, como o logo (disco + pontilhado vermelho) */
+.art{--rc:var(--red);flex:none;width:clamp(140px,19vw,250px)}
+.sec.dark .art{--rc:#f1f1f1}
+.sec .panel-card .art{--rc:var(--red)}
+.seal{position:relative;display:block;aspect-ratio:1;width:100%;animation:bob 7s ease-in-out infinite}
+.seal .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:ringspin 46s linear infinite}
+.seal .ring circle{fill:none;stroke:var(--rc);stroke-width:1.7;stroke-linecap:round;stroke-dasharray:.1 3.1;opacity:0;transition:opacity .9s ease .5s}
+.art.in .ring circle{opacity:.95}
+.seal .disc{position:absolute;inset:9%;border-radius:50%;background:var(--red);transform:scale(.35);opacity:0}
+.art.in .disc{animation:discin .9s var(--ease) .1s forwards}
+.seal .ink{position:absolute;inset:25%;background:#fff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;clip-path:inset(0 100% 0 0)}
+.art.in .ink{animation:inkin 1.2s var(--ease) .55s forwards,jig 2s steps(1) 1.9s infinite}
+.s-cup .ink{inset:40% 11% 15%}
+.s-steam-cup .ink{inset:14% 22%}
+.s-sandwich .ink{inset:25% 13%}
+.s-bread .ink{inset:27% 13%}
+.wisps{position:absolute;left:26%;top:12%;width:48%;overflow:visible}
+.wisps path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}
+.art.in .wisps path{animation:wisp2 3.8s ease-in-out calc(1.7s + var(--w) * .75s) infinite}
+@keyframes ringspin{to{transform:rotate(360deg)}}
+@keyframes discin{60%{transform:scale(1.05)}to{transform:none;opacity:1}}
+@keyframes inkin{to{clip-path:inset(0)}}
+@keyframes jig{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(.7px,-.6px) rotate(-.7deg)}}
+@keyframes wisp2{0%{stroke-dashoffset:1;opacity:0}22%{opacity:.95}60%{stroke-dashoffset:0;opacity:.8}100%{stroke-dashoffset:-1;opacity:0}}
+
+/* Celular primeiro: o selo vai no canto, abaixo da lista; dentro de cartões branco, "pousa" na borda de cima */
+.list-wrap{flex-direction:column;gap:6px}
+.sec>.wrap>.list-wrap>.art,.box>.list-wrap>.art{align-self:flex-end;width:104px;margin:2px 0 0}
+.panel-card{position:relative}
+.panel-card:has(>.list-wrap>.art){padding-top:34px}
+.panel-card>.list-wrap>.art{position:absolute;top:-66px;right:12px;width:116px;margin:0}
+.panel-card>.list-wrap:has(>.art) .row:first-child{padding-right:100px}
+.box:has(>.panel-card>.list-wrap>.art)>.ttl,.box:has(>.panel-card>.list-wrap>.art)>.brandhd .ttl{padding-right:124px}
+@media(min-width:760px){
+  .list-wrap{flex-direction:row;gap:clamp(14px,3vw,44px)}
+  .sec>.wrap>.list-wrap>.art{position:sticky;top:calc(var(--nav) + 28px);align-self:flex-start;width:clamp(150px,19vw,250px);margin:0}
+  .box>.list-wrap>.art{width:clamp(120px,14vw,170px);align-self:flex-start;margin:0}
+  .panel-card:has(>.list-wrap>.art){padding-top:28px}
+  .panel-card>.list-wrap>.art{position:static;width:clamp(130px,15vw,190px)}
+  .panel-card>.list-wrap:has(>.art) .row:first-child{padding-right:0}
+  .box:has(>.panel-card>.list-wrap>.art)>.ttl,.box:has(>.panel-card>.list-wrap>.art)>.brandhd .ttl{padding-right:0}
+}
+
+/* Cabeçalho com a marca (ex.: Cremosas + logo Nescafé + preço) */
+.brandhd{margin-bottom:28px}
+.brandhd .ttl{margin-bottom:14px}
+.brandrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.brandtag{display:inline-flex;align-items:center;background:#f1f1f1;border-radius:12px;padding:9px 14px}
+.brandtag img{display:block;height:19px;width:auto}
+.brandrow .badge{margin:0;font-size:.9rem;padding:8px 15px;border-radius:99px;box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 28%,transparent)}
+.brandhd .badge{animation:pulseb 3.2s ease-in-out 1.2s infinite}
+@keyframes pulseb{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--red) 0%,transparent)}}
+
+/* Lista dentro do cartão branco: grão de café no lugar do ponto */
+.panel-card .row.bullet{padding:12px 0;gap:13px;border-bottom:1px solid rgba(49,30,32,.1)}
+.panel-card .row.bullet:last-child{border-bottom:0}
+.panel-card .row.bullet::before{width:17px;height:11px;border-radius:0;transform:rotate(-28deg) translateY(1px);background:var(--red);-webkit-mask:var(--bean) center/contain no-repeat;mask:var(--bean) center/contain no-repeat;transition:transform .35s var(--ease)}
+.panel-card .row.bullet:hover::before{transform:rotate(-28deg) translateY(1px) scale(1.25)}
+.panel-card .row.bullet .nm{font-size:.8rem;letter-spacing:.07em}
+:root{--bean:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14'%3E%3Cpath fill-rule='evenodd' d='M10 .4C4.6.4.4 3.3.4 7s4.2 6.6 9.6 6.6 9.6-2.9 9.6-6.600S15.400.4 10 .4ZM2.600 8.300C5.700 6.300 7.800 9.300 10 7.600s4-1.800 7.400-1.400l-.3 1.500c-2.900-.3-3.800.1-5.600 1.300-2.700 1.800-5.300-.6-8.900 1.300Z'/%3E%3C/svg%3E")}
+
 @keyframes bob{50%{transform:translateY(-7px) rotate(.8deg)}}
 @media(max-width:560px){.nm{font-size:.78rem;max-width:68%}.pr{font-size:.95rem}.row{gap:8px;padding:12px 0}}
 
@@ -217,7 +256,7 @@ body.is-loading .wheel-wrap{visibility:hidden}
 @keyframes fade{from{opacity:.2}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .ill .dr,.ill .fl{opacity:1!important}
+  .seal .ink{clip-path:none!important}.seal .disc{opacity:1!important;transform:none!important}.seal .ring circle{opacity:.9!important}.wisps{display:none}
   .rv,.hero-logo,h1,.tagline,.hero-lang{opacity:1!important;transform:none!important}
   .splash{display:none}
 }

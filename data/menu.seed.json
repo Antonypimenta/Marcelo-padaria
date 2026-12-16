@@ -197,9 +197,9 @@
   {
    "id": "cremosas",
    "name": {
-    "pt": "Cremosas Nescafé",
-    "en": "Nescafé Creamy Drinks",
-    "es": "Cremosas Nescafé"
+    "pt": "Cremosas",
+    "en": "Creamy",
+    "es": "Cremosas"
    },
    "short": {
     "pt": "",
@@ -326,7 +326,9 @@
      "available": true,
      "featured": false
     }
-   ]
+   ],
+   "logo": "/img/brands/nescafe.png",
+   "logoAlt": "Nescafé"
   },
   {
    "id": "sanduiches",
@@ -348,7 +350,7 @@
    "theme": "light",
    "layout": "list",
    "title": "pill",
-   "art": "bread-sandwich",
+   "art": "sandwich",
    "box": false,
    "badge": null,
    "items": [
@@ -572,7 +574,7 @@
    "theme": "light",
    "layout": "list",
    "title": "pill",
-   "art": "croissant",
+   "art": "bread",
    "box": true,
    "badge": null,
    "items": [
@@ -652,7 +654,7 @@
    "theme": "light",
    "layout": "list",
    "title": "pill",
-   "art": "wheat",
+   "art": "",
    "box": true,
    "badge": null,
    "items": [

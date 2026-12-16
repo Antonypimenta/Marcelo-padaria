@@ -46,7 +46,10 @@ function cardsBody(c) {
   }).join('')}</div></div>`;
 }
 
-const title = (c, extra = '') => c.title === 'none' ? '' :
+const brandHead = (c) => `<div class="brandhd rv"><h2 class="ttl">${esc(L(c.name))}</h2><div class="brandrow">
+  <span class="brandtag"><img src="${esc(c.logo)}" alt="${esc(c.logoAlt || '')}" loading="lazy"></span>${c.badge != null ? `<span class="badge">${money(c.badge)}</span>` : ''}</div></div>`;
+
+const title = (c) => c.title === 'none' ? '' : c.logo ? brandHead(c) :
   `<h2 class="ttl rv ${c.title === 'pill' ? 'pill' : ''}">${esc(L(c.name))}${c.badge != null ? `<span class="badge">${money(c.badge)}</span>` : ''}</h2>`;
 
 function body(c, secTheme, asBox) {

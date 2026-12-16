@@ -1,84 +1,16 @@
-/* Ilustrações da padaria em traço contínuo (SVG), animadas por CSS.
-   Cores: o traço herda a cor do texto da seção; detalhes em vermelho da marca. */
+/* Ilustrações da padaria: os desenhos a nanquim da marca (PNG) viram "selos" redondos,
+   no mesmo espírito do logo (círculo + pontilhado vermelho). A cor vem do CSS (máscara),
+   o vapor é desenhado em SVG e tudo é animado por CSS. */
 (function () {
-  let n = 0;
-  const P = (d, c = '') => `<path class="dr ${c}" pathLength="1" style="--k:${n++}" d="${d}"/>`;
-  const F = (d) => `<path class="fl" style="--k:${n++}" d="${d}"/>`;
-  const E = (cx, cy, rx, ry, c = '') => P(`M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`, c);
-  const G = (cls, style, inner) => `<g class="${cls}" style="${style}">${inner}</g>`;
-  const svg = (inner) => { n = 0; return inner; };
-  const wrap = (inner) => `<svg class="ill" viewBox="0 0 240 240" aria-hidden="true">${inner}</svg>`;
-
-  const bean = (cx, cy, r) => `<g transform="rotate(${r} ${cx} ${cy})">${E(cx, cy, 14, 9)}${P(`M${cx - 12} ${cy + 1}C${cx - 4} ${cy - 6} ${cx + 4} ${cy + 6} ${cx + 12} ${cy - 1}`)}</g>`;
-
-  const ART = {
-    'steam-cup': () => (n = 0, wrap(
-      P('M94 98C82 82 106 72 94 54C84 40 100 30 94 16', 'st') + P('M120 92C108 74 132 64 120 44C110 28 128 18 120 6', 'st') + P('M146 98C134 82 158 72 146 54C136 40 152 30 146 16', 'st') +
-      E(120, 122, 58, 12) + E(120, 124, 47, 8) + P('M62 122C62 168 86 194 120 194C154 194 178 168 178 122') +
-      P('M176 134C206 128 208 172 168 172') + P('M174 146C192 144 190 162 166 162') +
-      E(120, 202, 84, 14) + P('M82 197C102 208 138 208 158 197') + P('M120 129c-7-8-18 0-8 7l8 6 8-6c10-7-1-15-8-7z', 'ac'))),
-    cup: () => (n = 0, wrap(
-      P('M92 80C84 68 100 60 92 46', 'st') + P('M118 76C110 62 126 54 118 38', 'st') + P('M142 80C134 68 150 60 142 46', 'st') +
-      E(112, 98, 50, 10) + E(112, 100, 40, 6) + P('M62 98V150C62 180 82 198 112 198C142 198 162 180 162 150V98') +
-      P('M162 114C196 108 198 160 160 162') + P('M160 126C180 124 178 148 158 150') + P('M112 104c-6-7-15 0-7 6l7 5 7-5c8-6-1-13-7-6z', 'ac') +
-      bean(44, 216, -25) + bean(82, 226, 18) + bean(190, 218, 22))),
-    bread: () => (n = 0, wrap(
-      P('M120 52v-14', 'sp ac') + P('M96 58l-6-10', 'sp ac') + P('M144 58l6-10', 'sp ac') +
-      P('M26 162C26 102 68 66 120 66C172 66 214 102 214 162C214 180 200 190 182 190H58C40 190 26 180 26 162Z') +
-      P('M66 130C72 108 88 94 106 90C102 110 88 124 66 130Z') + P('M104 124C110 102 128 88 148 84C144 106 128 120 104 124Z') + P('M142 132C150 112 166 100 184 98C180 116 166 130 142 132Z') +
-      P('M44 178H196') + P('M22 204h8') + P('M206 206h10') + P('M40 214h6'))),
-    sandwich: () => (n = 0, wrap(
-      P('M120 52V16') + F('M120 16L148 25L120 34Z') +
-      G('ly', '--i:5', P('M44 116C44 72 80 52 120 52C160 52 196 72 196 116Z') + P('M84 84l7 3') + P('M112 72l7 2') + P('M140 80l7 3') + P('M98 100l7 2') + P('M152 102l-7 2')) +
-      G('ly', '--i:4', P('M36 134C48 118 62 138 76 124S104 138 118 124S146 138 160 124S188 138 204 128V136C150 144 90 144 36 134Z')) +
-      G('ly', '--i:3', E(84, 148, 28, 7, 'ac') + E(156, 148, 28, 7, 'ac')) +
-      G('ly', '--i:2', P('M46 156H194V172H168L158 180L148 172H46Z')) +
-      G('ly', '--i:1', P('M38 182C54 170 70 194 88 182S122 170 138 182S172 194 202 180V190H38Z', 'ac')) +
-      G('ly', '--i:0', P('M48 192H192C204 192 204 212 192 212H48C36 212 36 192 48 192Z')))),
-    burger: () => (n = 0, wrap(
-      G('ly', '--i:5', P('M44 108C44 64 80 42 120 42C160 42 196 64 196 108Z') + P('M82 70l7 3') + P('M112 58l7 2') + P('M142 66l7 3') + P('M96 88l7 2') + P('M152 90l-7 2')) +
-      G('ly', '--i:4', P('M34 124C46 108 60 128 74 114S102 128 116 114S144 128 158 114S186 128 206 118')) +
-      G('ly', '--i:3', E(120, 138, 56, 7, 'ac')) +
-      G('ly', '--i:2', P('M44 150H196C208 150 208 170 196 170H44C32 170 32 150 44 150Z') + P('M70 160h7') + P('M104 162h7') + P('M140 160h7') + P('M170 162h6')) +
-      G('ly', '--i:1', P('M46 172H194L178 188L160 174L120 190L80 174L62 188Z', 'ac')) +
-      G('ly', '--i:0', P('M48 194H192C198 194 200 214 188 218H52C40 214 42 194 48 194Z')))),
-    hotdog: () => (n = 0, wrap(
-      P('M92 80C82 68 98 60 90 46', 'st') + P('M122 76C112 62 128 54 120 38', 'st') + P('M152 80C142 68 158 60 150 46', 'st') +
-      P('M30 128C26 100 48 92 72 98') + P('M210 128C214 100 192 92 168 98') +
-      P('M30 112H210C224 112 224 142 210 142H30C16 142 16 112 30 112Z') +
-      P('M30 130C30 182 76 200 120 200C164 200 210 182 210 130') +
-      P('M44 128l14-10l14 10l14-10l14 10l14-10l14 10l14-10l14 10l14-10l14 10l14-10', 'ac'))),
-    croissant: () => (n = 0, wrap(
-      P('M28 156C34 108 72 78 120 78C168 78 206 108 212 156C198 148 190 150 180 160C172 134 150 118 120 118C90 118 68 134 60 160C50 150 42 148 28 156Z') +
-      P('M66 98C74 110 78 116 78 130') + P('M92 86C98 100 100 108 100 120') + P('M120 78V118') + P('M148 86C142 100 140 108 140 120') + P('M174 98C166 110 162 116 162 130') +
-      P('M28 156C36 168 48 172 60 160') + P('M212 156C204 168 192 172 180 160') +
-      P('M40 196h8', 'sp ac') + P('M196 200h10', 'sp ac') + P('M120 60v-12', 'sp ac') + P('M92 64l-6-9', 'sp ac') + P('M148 64l6-9', 'sp ac'))),
-    wheat: () => {
-      n = 0;
-      const stalk = (dx) => {
-        let s = P('M120 236C120 180 118 120 120 46');
-        for (let i = 0; i < 7; i++) {
-          const y = 66 + i * 22, y2 = y + 11;
-          s += P(`M120 ${y + 10}C100 ${y + 8} 92 ${y - 10} 96 ${y - 24}C112 ${y - 16} 122 ${y - 2} 120 ${y + 10}Z`);
-          s += P(`M120 ${y2 + 10}C140 ${y2 + 8} 148 ${y2 - 10} 144 ${y2 - 24}C128 ${y2 - 16} 118 ${y2 - 2} 120 ${y2 + 10}Z`);
-        }
-        s += P('M120 46C112 34 114 20 120 10C126 20 128 34 120 46Z') + P('M120 10V-8') + P('M96 42L88 22') + P('M144 55L152 35');
-        return s;
-      };
-      return wrap(`<g class="sway" style="--s:0">${stalk()}</g><g transform="translate(56 26) rotate(16 120 236) scale(.9)"><g class="sway" style="--s:1">${stalk()}</g></g>`);
-    },
-    baguette: () => (n = 0, wrap(
-      P('M92 70C84 58 100 50 92 36', 'st') + P('M122 66C114 52 130 44 122 28', 'st') + P('M152 70C144 58 160 50 152 36', 'st') +
-      `<g transform="rotate(-14 120 140) translate(0 18)">` +
-      P('M26 140C26 118 44 112 70 112H170C196 112 214 118 214 140C214 162 196 168 170 168H70C44 168 26 162 26 140Z') +
-      P('M58 118C66 132 70 146 72 162') + P('M90 118C98 132 102 146 104 162') + P('M122 118C130 132 134 146 136 162') + P('M154 118C162 132 166 146 168 162') + P('M184 120C190 132 194 146 194 160') +
-      '</g>')),
+  const ALIAS = { croissant: 'bread', baguette: 'bread', wheat: 'bread', burger: 'sandwich', hotdog: 'sandwich', 'burger-hotdog': 'sandwich', 'croissant-wheat': 'bread', 'baguette-wheat': 'bread', 'bread-sandwich': 'sandwich' };
+  const INK = ['steam-cup', 'cup', 'bread', 'sandwich'];
+  const wisps = '<svg class="wisps" viewBox="0 0 100 60" aria-hidden="true">' +
+    ['M38 54C30 44 46 38 38 26C32 17 42 10 38 3', 'M52 56C44 44 60 36 52 22C46 12 56 6 52 0', 'M66 54C58 44 74 38 66 26C60 17 70 10 66 3']
+      .map((d, i) => `<path pathLength="1" style="--w:${i}" d="${d}"/>`).join('') + '</svg>';
+  window.artSvg = (key) => {
+    key = ALIAS[key] || key;
+    if (!INK.includes(key)) return '';
+    return `<span class="seal s-${key}"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.6"/></svg>` +
+      `<span class="disc"></span><i class="ink" style="--m:url(/img/art/${key}.png)"></i>${key === 'cup' ? wisps : ''}</span>`;
   };
-  const SETS = {
-    'steam-cup': ['steam-cup'], cup: ['cup'], bread: ['bread'], sandwich: ['sandwich'], 'bread-sandwich': ['bread', 'sandwich'],
-    croissant: ['croissant'], burger: ['burger'], hotdog: ['hotdog'], wheat: ['wheat'], baguette: ['baguette'],
-    'burger-hotdog': ['burger', 'hotdog'], 'croissant-wheat': ['croissant', 'wheat'], 'baguette-wheat': ['baguette', 'wheat'],
-  };
-  window.ARTS = Object.keys(SETS);
-  window.artSvg = (key) => (SETS[key] || []).map((k) => ART[k]()).join('');
 })();
