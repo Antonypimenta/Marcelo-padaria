@@ -2,8 +2,8 @@
 *{box-sizing:border-box;margin:0}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--brown);line-height:1.4;min-height:100vh}
 [hidden]{display:none!important}
-input,textarea{font:inherit;color:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;width:100%;outline:none}
-input:focus,textarea:focus{border-color:var(--terra);box-shadow:0 0 0 3px rgba(196,80,27,.15)}
+input,textarea,select{font:inherit;color:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;width:100%;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--terra);box-shadow:0 0 0 3px rgba(196,80,27,.15)}
 textarea{resize:vertical;min-height:54px}
 label{display:grid;gap:4px;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .btn{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;text-decoration:none;color:var(--brown);white-space:nowrap;transition:.15s}
@@ -56,3 +56,5 @@ label input,label textarea{font-weight:400;text-transform:none;letter-spacing:0;
 .qr canvas{width:200px;height:200px;border:1px solid var(--line);border-radius:12px}
 .qr>div{flex:1;min-width:240px;display:grid;gap:10px}
 .demo{background:#f3dcb0;color:#5a3a10;padding:10px 16px;font-size:.88rem;text-align:center}
+.look{background:#fff8ea;border-bottom:1px solid var(--line)}.look>summary{padding:10px 14px;font-size:.85rem;font-weight:700;cursor:pointer;color:var(--muted)}.look .grid{padding:4px 14px 14px}
+select{appearance:auto}

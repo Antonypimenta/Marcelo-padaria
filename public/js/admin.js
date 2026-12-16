@@ -1,7 +1,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LANGS = [['pt', 'Português'], ['en', 'English'], ['es', 'Español']];
-let token = sessionStorage.getItem('tk') || '', M, dirty = false, openIds = new Set();
+let token = sessionStorage.getItem('tk') || '', M, dirty = false, openIds = new Set(), openLook = new Set();
 
 const uid = () => 'x' + Math.random().toString(36).slice(2, 9);
 const blankT = () => ({ pt: '', en: '', es: '' });
@@ -73,6 +73,7 @@ function item(c, i) {
     </div></div>`;
 }
 
+const sel = (k, label, opts, c) => `<label>${label}<select data-cf="${k}">${opts.map(([v, n]) => `<option value="${v}"${(c[k] || '') === v ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
 function draw() {
   $('#cats').innerHTML = M.categories.map((c, ci) => `<section class="cat" data-c="${c.id}">
     <div class="cat-h"><input class="nm" data-cf="name.pt" value="${esc(c.name.pt)}" placeholder="Categoria (PT)">
@@ -80,6 +81,15 @@ function draw() {
       <input class="nm" data-cf="name.es" value="${esc(c.name.es)}" placeholder="Categoría (ES)">
       <button class="mini" data-a="cup" ${ci === 0 ? 'disabled' : ''}>↑</button><button class="mini" data-a="cdown" ${ci === M.categories.length - 1 ? 'disabled' : ''}>↓</button>
       <button class="mini" data-a="cdel">Excluir</button></div>
+    <details class="look"${openLook.has(c.id) ? ' open' : ''} data-look="${c.id}"><summary>Aparência e posição desta categoria</summary><div class="grid">
+      ${sel('theme', 'Fundo da seção', [['dark', 'Escuro (marrom)'], ['light', 'Claro (cinza)']], c)}
+      ${sel('layout', 'Layout', [['list', 'Lista com preços'], ['cards', 'Cards com foto redonda']], c)}
+      ${sel('title', 'Título', [['pill', 'Pílula vermelha'], ['plain', 'Texto simples'], ['none', 'Sem título']], c)}
+      ${sel('art', 'Ilustração', [['', 'Nenhuma'], ['steam-cup', 'Xícara com vapor'], ['cup', 'Xícara'], ['bread', 'Pães'], ['sandwich', 'Sanduíche'], ['bread-sandwich', 'Pães e sanduíche']], c)}
+      <label class="sw"><input type="checkbox" data-cf="box" ${c.box ? 'checked' : ''}> Mostrar dentro da seção anterior (sem item próprio no menu do topo)</label>
+      <label>Preço único em selo (ex.: 10,99)<input data-cf="badge" data-num inputmode="decimal" value="${c.badge != null ? String(c.badge.toFixed(2)).replace('.', ',') : ''}"></label>
+      <div class="tri" style="grid-column:1/-1">${LANGS.map(([l, n]) => `<label>Nome curto no menu do topo · ${n}<input data-cf="short.${l}" value="${esc((c.short || {})[l] || '')}" placeholder="opcional"></label>`).join('')}</div>
+    </div></details>
     ${c.items.length ? c.items.map((i) => item(c, i)).join('') : '<p class="empty-cat">Nenhum item nesta categoria.</p>'}
     <button class="btn add" data-a="additem">+ Adicionar item</button></section>`).join('');
   filter();
@@ -92,7 +102,7 @@ const move = (a, i, d) => { const j = i + d; if (j >= 0 && j < a.length) [a[i], 
 
 $('#cats').addEventListener('input', (e) => {
   const t = e.target;
-  if (t.dataset.cf) setPath(getC(t), t.dataset.cf, t.value);
+  if (t.dataset.cf) setPath(getC(t), t.dataset.cf, t.type === 'checkbox' ? t.checked : 'num' in t.dataset ? parse(t.value) : t.value);
   else if (t.dataset.f) { const [, i] = getI(t); t.type === 'checkbox' ? (i[t.dataset.f] = t.checked) : t.dataset.f === 'price' ? (i.price = parse(t.value)) : setPath(i, t.dataset.f, t.value); }
   else if (t.dataset.of) { const [, i] = getI(t); const p = i.options[+t.closest('.opt-row').dataset.o]; t.dataset.of === 'price' ? (p.price = parse(t.value)) : setPath(p, t.dataset.of, t.value); }
   setDirty(true);
@@ -112,7 +122,7 @@ $('#cats').addEventListener('click', (e) => {
     else if (a === 'delopt') i.options.splice(+b.closest('.opt-row').dataset.o, 1); }
   setDirty(true); const y = scrollY; draw(); scrollTo(0, y);
 });
-$('#addCat').onclick = () => { M.categories.push({ id: uid(), name: blankT(), desc: blankT(), items: [] }); setDirty(true); draw(); scrollTo(0, document.body.scrollHeight); };
+$('#addCat').onclick = () => { M.categories.push({ id: uid(), name: blankT(), short: blankT(), desc: blankT(), theme: 'light', layout: 'list', title: 'pill', art: '', box: false, badge: null, items: [] }); setDirty(true); draw(); scrollTo(0, document.body.scrollHeight); };
 $('#applyPct').onclick = () => {
   const p = parseFloat($('#pct').value); if (!Number.isFinite(p) || !p) return;
   if (!confirm(`Alterar TODOS os preços em ${p}%?`)) return;
@@ -168,3 +178,5 @@ $('#cfgBody').addEventListener('change', async (e) => {
   } catch (err) { toast(err.message || 'Falha no envio', true); }
 });
 $('#cfgBody').addEventListener('click', (e) => { const k = e.target.dataset.clr; if (k) { M.settings[k] = ''; setDirty(true); drawCfg(); } });
+
+$('#cats').addEventListener('toggle', (e) => { const d = e.target; if (d.dataset && d.dataset.look) d.open ? openLook.add(d.dataset.look) : openLook.delete(d.dataset.look); }, true);

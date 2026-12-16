@@ -33,3 +33,7 @@ Edite `data/menu.seed.json` (cardápio inicial), cores em `public/css/app.css` (
 
 ## Imagens e logo
 `public/img/` guarda o logo, a capa e as fotos iniciais dos itens. No painel o dono troca logo, capa e fotos (Dados da padaria / Detalhes do item).
+
+## Estrutura do cardápio (v2, base do layout do Canva)
+Cada categoria tem: fundo (escuro/claro), layout (lista com preços ou cards com foto redonda), estilo do título (pílula vermelha, texto ou nenhum), ilustração, selo de preço único e a opção "dentro da seção anterior". Categorias normais viram seções com link no menu do topo; as marcadas como "dentro da seção anterior" aparecem dentro da seção de cima (ex.: Cremosas Nescafé dentro de Bebidas).
+Fonte dos títulos: Luthier Bold (Adrià Gómez, gratuita); textos em Montserrat. Cores: `#d82d07`, `#f1f1f1`, `#311e20`.
