@@ -1,7 +1,7 @@
 const UI = {
-  pt: { menu: 'Menu', addr: 'Endereço', social: 'Nos siga nas redes', whats: 'Falar no WhatsApp', soldout: 'Esgotado', error: 'Não foi possível carregar o cardápio.', cue: 'Ver cardápio' },
-  en: { menu: 'Menu', addr: 'Address', social: 'Follow us', whats: 'Chat on WhatsApp', soldout: 'Sold out', error: 'Could not load the menu.', cue: 'See the menu' },
-  es: { menu: 'Menú', addr: 'Dirección', social: 'Síguenos en redes', whats: 'Hablar por WhatsApp', soldout: 'Agotado', error: 'No se pudo cargar el menú.', cue: 'Ver el menú' },
+  pt: { menu: 'Menu', addr: 'Endereço', social: 'Nos siga nas redes', whats: 'Falar no WhatsApp', soldout: 'Esgotado', error: 'Não foi possível carregar o cardápio.', cue: 'Ver cardápio', contact: 'Contato', shortcuts: 'Atalhos' },
+  en: { menu: 'Menu', addr: 'Address', social: 'Follow us', whats: 'Chat on WhatsApp', soldout: 'Sold out', error: 'Could not load the menu.', cue: 'See the menu', contact: 'Contact', shortcuts: 'Shortcuts' },
+  es: { menu: 'Menú', addr: 'Dirección', social: 'Síguenos en redes', whats: 'Hablar por WhatsApp', soldout: 'Agotado', error: 'No se pudo cargar el menú.', cue: 'Ver el menú', contact: 'Contacto', shortcuts: 'Atajos' },
 };
 const ART = { 'steam-cup': ['steam-cup'], cup: ['cup'], bread: ['bread'], sandwich: ['sandwich'], 'bread-sandwich': ['bread', 'sandwich'] };
 const $ = (s) => document.querySelector(s);
@@ -24,20 +24,21 @@ function artHtml(key) {
   return imgs ? `<div class="art rv">${imgs}</div>` : '';
 }
 
+const priceHtml = (n) => `<b class="pr"><small>R$</small>${new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2 }).format(n)}</b>`;
 function listBody(c) {
-  const bullets = c.items.length && c.items.every((i) => i.price == null && !i.options.length);
-  const lis = c.items.map((i) => {
-    const off = !i.available;
-    const price = i.options.length ? '' : i.price != null ? ` <span class="sep">-</span> <b>${money(i.price)}</b>` : '';
-    const opts = i.options.map((o) => `<span class="d">${esc(L(o.label))}${o.price != null ? ' - <b>' + money(o.price) + '</b>' : ''}</span>`).join('');
+  const rows = c.items.map((i) => {
+    const off = !i.available, hasPrice = i.price != null && !i.options.length;
+    const name = esc(L(i.name)) + (off ? ` (${t().soldout})` : '');
     const d = L(i.desc) ? `<span class="d">${esc(L(i.desc))}</span>` : '';
-    return `<li class="rv${off ? ' off' : ''}">${esc(L(i.name))}${off ? ' (' + t().soldout + ')' : ''}${price}${d}${opts}</li>`;
+    const opts = i.options.map((o) => `<span class="opt"><span>${esc(L(o.label))}</span><i class="dots"></i>${o.price != null ? priceHtml(o.price) : ''}</span>`).join('');
+    if (!hasPrice && i.price == null && !i.options.length) return `<li class="row bullet rv${off ? ' off' : ''}"><span class="nm">${name}${d}</span></li>`;
+    return `<li class="row rv${off ? ' off' : ''}"><span class="nm">${name}${d}${opts}</span>${hasPrice ? `<i class="dots"></i>${priceHtml(i.price)}` : ''}</li>`;
   }).join('');
-  return `<div class="list-wrap"><ul class="list${bullets ? ' bullets' : ''}">${lis}</ul>${artHtml(c.art)}</div>`;
+  return `<div class="list-wrap"><ul class="list">${rows}</ul>${artHtml(c.art)}</div>`;
 }
 
 function cardsBody(c) {
-  return `<div class="panel-card"><div class="cards">${c.items.map((i) => {
+  return `<div class="panel-card"><div class="cards" style="--cols:${Math.min(Math.max(c.items.length, 1), 5)}">${c.items.map((i) => {
     const off = !i.available;
     return `<figure class="fig rv${off ? ' off' : ''}${i.image ? '' : ' noimg'}">
       <div class="ph">${i.image ? `<img src="${esc(i.image)}" alt="${esc(L(i.name))}" loading="lazy">` : ''}
@@ -62,7 +63,7 @@ function render() {
   $('#title').textContent = ui.menu;
   $('#tagline').textContent = L(s.tagline);
   $('#cue').setAttribute('aria-label', ui.cue);
-  if (s.logo) { $('#heroLogo').src = s.logo; $('#endLogo').src = s.logo; }
+  if (s.logo) { $('#heroLogo').src = s.logo; $('#footLogo').src = s.logo; document.querySelector('.nav-brand img').src = s.logo; }
   if (s.heroBg) $('#heroBg').style.backgroundImage = `url("${s.heroBg}")`;
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
 
@@ -83,6 +84,8 @@ function render() {
   const i = $('#insta'); i.innerHTML = ig + `<span>${esc(s.instagram)}</span>`; i.href = 'https://instagram.com/' + encodeURIComponent(s.instagram); i.hidden = !s.instagram;
   const w = $('#whats'); w.hidden = !s.whatsapp; if (s.whatsapp) { w.innerHTML = wa + `<span>${ui.whats}</span>`; w.href = 'https://wa.me/' + s.whatsapp; }
   $('#hours').textContent = L(s.hours); $('#notice').textContent = L(s.notice);
+  $('#copy').textContent = `© ${new Date().getFullYear()} ${s.name}`;
+  buildWheel(secs, ui);
   observe(); spy();
 }
 
@@ -98,11 +101,47 @@ function observe() {
 function spy() {
   const y = scrollY + innerHeight * 0.35; let cur = null;
   document.querySelectorAll('.sec').forEach((s) => { if (s.offsetTop <= y) cur = s.dataset.id; });
+  if ($('#contato').offsetTop <= y + innerHeight * 0.1) cur = 'contato';
   document.querySelectorAll('#navLinks a').forEach((a) => {
     const on = a.dataset.id === cur; a.classList.toggle('on', on);
     if (on) { const box = $('#navLinks'); if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); }
   });
+  document.querySelectorAll('#wheel a').forEach((a) => a.classList.toggle('on', a.dataset.id === cur));
 }
+
+/* ---------- Roda de atalhos (borda da tela) ---------- */
+function wrapLabel(txt, max = 11) {
+  const lines = []; let line = '';
+  txt.split(' ').forEach((w) => { if ((line + ' ' + w).trim().length > max && line) { lines.push(line); line = w; } else line = (line + ' ' + w).trim(); });
+  lines.push(line); return lines.slice(0, 3);
+}
+function buildWheel(secs, ui) {
+  const items = secs.map(({ main }) => ({ id: main.id, href: '#sec-' + main.id, label: L(main.short) || L(main.name) })).concat([{ id: 'contato', href: '#contato', label: ui.contact }]);
+  const N = items.length, R = 168, r = 60, C = 170, span = 180 / N, gap = 2, rad = Math.PI / 180;
+  const P = (q, d) => `${(C + q * Math.cos(d * rad)).toFixed(1)} ${(C + q * Math.sin(d * rad)).toFixed(1)}`;
+  $('#wheel').innerHTML = items.map((it, i) => {
+    const b = 270 - i * span - gap / 2, a = 270 - (i + 1) * span + gap / 2, m = (a + b) / 2;
+    const [tx, ty] = [Math.cos(m * rad) * 11, Math.sin(m * rad) * 11];
+    const [lx, ly] = P(117, m).split(' ').map(Number);
+    const lines = wrapLabel(it.label.toUpperCase());
+    const text = `<text x="${lx}" y="${ly - (lines.length - 1) * 6.5}">${lines.map((l, k) => `<tspan x="${lx}" dy="${k ? 13 : 0}">${esc(l)}</tspan>`).join('')}</text>`;
+    return `<a href="${it.href}" data-id="${esc(it.id)}" class="c${i % 2}" style="--tx:${tx.toFixed(1)}px;--ty:${ty.toFixed(1)}px" aria-label="${esc(it.label)}">
+      <path d="M${P(R, a)} A${R} ${R} 0 0 1 ${P(R, b)} L${P(r, b)} A${r} ${r} 0 0 0 ${P(r, a)}Z"/>${text}</a>`;
+  }).join('');
+  $('#wheelBtn').setAttribute('aria-label', ui.shortcuts);
+}
+function wheel(open) {
+  $('#wheelWrap').classList.toggle('open', open); $('#wheelBack').classList.toggle('on', open);
+  $('#wheelBtn').setAttribute('aria-expanded', open);
+}
+$('#wheelBtn').addEventListener('click', () => wheel(!$('#wheelWrap').classList.contains('open')));
+$('#wheelBack').addEventListener('click', () => wheel(false));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') wheel(false); });
+$('#wheel').addEventListener('click', (e) => {
+  const a = e.target.closest('a'); if (!a) return;
+  if (!$('#wheelWrap').classList.contains('open')) { e.preventDefault(); wheel(true); return; }
+  wheel(false);
+});
 let tick;
 addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(() => { spy(); if (scrollY < innerHeight) $('#heroBg').style.setProperty('--py', scrollY * 0.18 + 'px'); }); }, { passive: true });
 
