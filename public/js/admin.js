@@ -87,7 +87,7 @@ function draw() {
       ${sel('theme', 'Fundo da seção', [['dark', 'Escuro (marrom)'], ['light', 'Claro (cinza)']], c)}
       ${sel('layout', 'Layout', [['list', 'Lista com preços'], ['cards', 'Cards com foto redonda']], c)}
       ${sel('title', 'Título', [['pill', 'Pílula vermelha'], ['plain', 'Texto simples'], ['none', 'Sem título']], c)}
-      ${sel('art', 'Ilustração', [['', 'Nenhuma'], ['steam-cup', 'Xícara com vapor'], ['cup', 'Xícara'], ['bread', 'Pães'], ['sandwich', 'Sanduíche'], ['bread-sandwich', 'Pães e sanduíche']], c)}
+      ${sel('art', 'Ilustração', [['', 'Nenhuma'], ['steam-cup', 'Xícara com vapor'], ['cup', 'Xícara'], ['bread', 'Pães'], ['sandwich', 'Sanduíche'], ['bread-sandwich', 'Pães e sanduíche'], ['croissant', 'Croissant'], ['burger', 'Hambúrguer'], ['hotdog', 'Cachorro-quente'], ['wheat', 'Trigo'], ['baguette', 'Baguete'], ['burger-hotdog', 'Hambúrguer e cachorro-quente'], ['croissant-wheat', 'Croissant e trigo'], ['baguette-wheat', 'Baguete e trigo']], c)}
       <label class="sw"><input type="checkbox" data-cf="box" ${c.box ? 'checked' : ''}> Mostrar dentro da seção anterior (sem item próprio no menu do topo)</label>
       <label>Preço único em selo (ex.: 10,99)<input data-cf="badge" data-num inputmode="decimal" value="${c.badge != null ? String(c.badge.toFixed(2)).replace('.', ',') : ''}"></label>
       <div class="tri" style="grid-column:1/-1">${LANGS.map(([l, n]) => `<label>Nome curto no menu do topo · ${n}<input data-cf="short.${l}" value="${esc((c.short || {})[l] || '')}" placeholder="opcional"></label>`).join('')}</div>

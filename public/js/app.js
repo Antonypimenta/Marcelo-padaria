@@ -3,7 +3,6 @@ const UI = {
   en: { menu: 'Menu', addr: 'Address', social: 'Follow us', whats: 'Chat on WhatsApp', soldout: 'Sold out', error: 'Could not load the menu.', cue: 'See the menu', contact: 'Contact', shortcuts: 'Shortcuts' },
   es: { menu: 'Menú', addr: 'Dirección', social: 'Síguenos en redes', whats: 'Hablar por WhatsApp', soldout: 'Agotado', error: 'No se pudo cargar el menú.', cue: 'Ver el menú', contact: 'Contacto', shortcuts: 'Atajos' },
 };
-const ART = { 'steam-cup': ['steam-cup'], cup: ['cup'], bread: ['bread'], sandwich: ['sandwich'], 'bread-sandwich': ['bread', 'sandwich'] };
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = (n) => 'R$' + new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2 }).format(n);
@@ -20,8 +19,8 @@ function groupSections(cats) {
 }
 
 function artHtml(key) {
-  const imgs = (ART[key] || []).map((k) => `<img src="/img/art/${k}.png" alt="" loading="lazy"${k === 'steam-cup' ? ' class="steam"' : ''}>`).join('');
-  return imgs ? `<div class="art rv">${imgs}</div>` : '';
+  const svg = window.artSvg ? window.artSvg(key) : '';
+  return svg ? `<div class="art rv" aria-hidden="true">${svg}</div>` : '';
 }
 
 const priceHtml = (n) => `<b class="pr"><small>R$</small>${new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2 }).format(n)}</b>`;
@@ -63,6 +62,7 @@ function render() {
   $('#title').textContent = ui.menu;
   $('#tagline').textContent = L(s.tagline);
   $('#cue').setAttribute('aria-label', ui.cue);
+  if (s.logo && s.logo !== '/img/logo.png' && $('#lg')) $('#lg').outerHTML = `<img class="splash-logo" src="${esc(s.logo)}" alt="">`;
   if (s.logo) { $('#heroLogo').src = s.logo; $('#footLogo').src = s.logo; document.querySelector('.nav-brand img').src = s.logo; }
   if (s.heroBg) $('#heroBg').style.backgroundImage = `url("${s.heroBg}")`;
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
@@ -85,7 +85,7 @@ function render() {
   const w = $('#whats'); w.hidden = !s.whatsapp; if (s.whatsapp) { w.innerHTML = wa + `<span>${ui.whats}</span>`; w.href = 'https://wa.me/' + s.whatsapp; }
   $('#hours').textContent = L(s.hours); $('#notice').textContent = L(s.notice);
   $('#copy').textContent = `© ${new Date().getFullYear()} ${s.name}`;
-  buildEdge(secs, ui);
+  buildWheel(secs, ui);
   observe(); spy();
 }
 
@@ -99,40 +99,45 @@ function observe() {
 }
 
 function spy() {
-  const y = scrollY + innerHeight * 0.35, secs = [...document.querySelectorAll('.sec')], ct = $('#contato');
-  let cur = null, curEl = null;
-  secs.forEach((s) => { if (s.offsetTop <= y) { cur = s.dataset.id; curEl = s; } });
-  if (ct.offsetTop <= y + innerHeight * 0.1) { cur = 'contato'; curEl = ct; }
+  const y = scrollY + innerHeight * 0.35; let cur = null;
+  document.querySelectorAll('.sec').forEach((s) => { if (s.offsetTop <= y) cur = s.dataset.id; });
+  if ($('#contato').offsetTop <= y + innerHeight * 0.1) cur = 'contato';
   document.querySelectorAll('#navLinks a').forEach((a) => {
     const on = a.dataset.id === cur; a.classList.toggle('on', on);
     if (on) { const box = $('#navLinks'); if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); }
   });
-  // atalhos da borda: seção ativa, progresso dentro dela e cor conforme o fundo
-  const p = curEl ? Math.max(0, Math.min(1, (y - curEl.offsetTop) / Math.max(1, curEl.offsetHeight))) : 0;
-  let seen = cur == null;
-  document.querySelectorAll('#edgeTicks i').forEach((t) => {
-    const on = t.dataset.id === cur; t.classList.toggle('on', on); t.classList.toggle('done', !on && !seen);
-    if (on) { t.style.setProperty('--sp', p.toFixed(3)); seen = true; } else if (seen) t.classList.remove('done');
-  });
-  document.querySelectorAll('#edgePanel a').forEach((a) => a.classList.toggle('on', a.dataset.id === cur));
-  const mid = scrollY + innerHeight / 2; let tone = 'light';
-  secs.forEach((s) => { if (s.offsetTop <= mid && mid < s.offsetTop + s.offsetHeight) tone = s.classList.contains('dark') ? 'dark' : 'light'; });
-  if (ct.offsetTop <= mid) tone = 'dark';
-  $('#edge').dataset.tone = tone;
+  const segs = [...document.querySelectorAll('#wheel a')]; let idx = 0;
+  segs.forEach((a, i) => { const on = a.dataset.id === cur; a.classList.toggle('on', on); if (on) idx = i; });
+  const num = String(idx + 1).padStart(2, '0'), nb = $('#wbNum');
+  if (nb.textContent !== num) { nb.textContent = num; nb.classList.remove('flip'); void nb.offsetWidth; nb.classList.add('flip'); }
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#wbProg').style.strokeDashoffset = 1 - (max > 0 ? Math.min(1, scrollY / max) : 0);
 }
 
-/* ---------- Atalhos na borda da tela ---------- */
-function buildEdge(secs, ui) {
+/* ---------- Bolinha de atalhos (borda da tela) ---------- */
+function buildWheel(secs, ui) {
   const items = secs.map(({ main }) => ({ id: main.id, href: '#sec-' + main.id, label: L(main.short) || L(main.name) })).concat([{ id: 'contato', href: '#contato', label: ui.contact }]);
-  $('#edgeTicks').innerHTML = items.map((it) => `<i data-id="${esc(it.id)}"></i>`).join('');
-  $('#edgePanel').innerHTML = items.map((it, i) => `<a href="${it.href}" data-id="${esc(it.id)}" style="--i:${i}"><b>${String(i + 1).padStart(2, '0')}</b>${esc(it.label)}</a>`).join('');
-  $('#edgeBtn').setAttribute('aria-label', ui.shortcuts);
+  const N = items.length, R = 122, r = 33, C = 130, span = 180 / N, gap = 2.4, rad = Math.PI / 180;
+  const P = (q, d) => `${(C + q * Math.cos(d * rad)).toFixed(1)} ${(C + q * Math.sin(d * rad)).toFixed(1)}`;
+  $('#wheel').innerHTML = items.map((it, i) => {
+    const b = 270 - i * span - gap / 2, a = 270 - (i + 1) * span + gap / 2, m = (a + b) / 2;
+    const [tx, ty] = [Math.cos(m * rad) * 7, Math.sin(m * rad) * 7];
+    const [px, py] = P(R - 9, m).split(' ').map(Number), label = it.label.toUpperCase();
+    const tl = label.length * 5.5 > 76 ? ' textLength="76" lengthAdjust="spacingAndGlyphs"' : '';
+    return `<a href="${it.href}" data-id="${esc(it.id)}" class="c${i % 2}" style="--tx:${tx.toFixed(1)}px;--ty:${ty.toFixed(1)}px" aria-label="${esc(it.label)}"><g class="seg">
+      <path d="M${P(R, a)} A${R} ${R} 0 0 1 ${P(R, b)} L${P(r, b)} A${r} ${r} 0 0 0 ${P(r, a)}Z"/>
+      <text x="${px}" y="${py}" dominant-baseline="central" transform="rotate(${(m + 180).toFixed(1)} ${px} ${py})"${tl}>${esc(label)}</text></g></a>`;
+  }).join('');
+  $('#wheelBtn').setAttribute('aria-label', ui.shortcuts);
 }
-function edge(open) { $('#edge').classList.toggle('open', open); $('#edgeBtn').setAttribute('aria-expanded', open); }
-$('#edgeBtn').addEventListener('click', () => edge(!$('#edge').classList.contains('open')));
-document.addEventListener('click', (e) => { if (!e.target.closest('#edge') || e.target.closest('#edgePanel a')) edge(false); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape') edge(false); });
-if (matchMedia('(hover:hover) and (pointer:fine)').matches) { let ht; $('#edge').addEventListener('mouseenter', () => { clearTimeout(ht); edge(true); }); $('#edge').addEventListener('mouseleave', () => { ht = setTimeout(() => edge(false), 250); }); }
+function wheel(open) {
+  $('#wheelWrap').classList.toggle('open', open); $('#wheelBack').classList.toggle('on', open);
+  $('#wheelBtn').setAttribute('aria-expanded', open);
+}
+$('#wheelBtn').addEventListener('click', () => wheel(!$('#wheelWrap').classList.contains('open')));
+$('#wheelBack').addEventListener('click', () => wheel(false));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') wheel(false); });
+$('#wheel').addEventListener('click', (e) => { if (e.target.closest('a')) wheel(false); });
 let tick;
 addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(() => { spy(); if (scrollY < innerHeight) $('#heroBg').style.setProperty('--py', scrollY * 0.18 + 'px'); }); }, { passive: true });
 
@@ -146,7 +151,7 @@ document.addEventListener('click', (e) => {
 const started = performance.now();
 const quick = sessionStorage.getItem('seen');
 function openSite() {
-  const wait = Math.max(0, (quick ? 700 : 2000) - (performance.now() - started));
+  const wait = Math.max(0, (quick ? 900 : 2700) - (performance.now() - started));
   setTimeout(() => {
     sessionStorage.setItem('seen', '1');
     document.body.classList.remove('is-loading'); $('#splash').classList.add('hide');

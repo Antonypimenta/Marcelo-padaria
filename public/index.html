@@ -12,13 +12,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>try{document.documentElement.style.setProperty('--dur',sessionStorage.getItem('seen')?'.6s':'1.8s')}catch(e){}</script>
+<script>try{document.documentElement.style.setProperty('--k',sessionStorage.getItem('seen')?'.35':'1');document.documentElement.style.setProperty('--dur',sessionStorage.getItem('seen')?'.6s':'1.8s')}catch(e){}</script>
 <link rel="stylesheet" href="/css/app.css">
 </head>
 <body class="is-loading">
 
 <div id="splash" class="splash" aria-hidden="true">
-  <img src="/img/logo.png" alt="" class="splash-logo">
+  <div class="lg" id="lg">
+    <img class="lg-ring" src="/img/logo/ring.png" alt="">
+    <img class="lg-dots" src="/img/logo/dots.png" alt="">
+    <img class="lg-mais" src="/img/logo/mais.png" alt="">
+    <img class="lg-quepao" src="/img/logo/quepao.png" alt="">
+    <img class="lg-arc" src="/img/logo/arc.png" alt="">
+    <img class="lg-flame w1" src="/img/logo/flame.png" alt="">
+    <img class="lg-flame w2" src="/img/logo/flame.png" alt="">
+    <img class="lg-flame" src="/img/logo/flame.png" alt="">
+  </div>
 </div>
 
 <header class="nav" id="nav">
@@ -62,11 +71,16 @@
   </div>
 </footer>
 
-<nav class="edge" id="edge" aria-label="Atalhos">
-  <div class="edge-panel" id="edgePanel"></div>
-  <button class="edge-hit" id="edgeBtn" type="button" aria-expanded="false" aria-controls="edgePanel"><span class="edge-ticks" id="edgeTicks"></span></button>
-</nav>
+<div class="wheel-back" id="wheelBack"></div>
+<div class="wheel-wrap" id="wheelWrap">
+  <svg class="wheel" id="wheel" viewBox="0 0 260 260" aria-label="Atalhos"></svg>
+  <button class="wheel-btn" id="wheelBtn" type="button" aria-expanded="false" aria-label="Atalhos">
+    <svg viewBox="0 0 52 52" aria-hidden="true"><path class="wb-track" d="M26 2A24 24 0 0 0 26 50"/><path class="wb-prog" id="wbProg" pathLength="1" d="M26 2A24 24 0 0 0 26 50"/></svg>
+    <b id="wbNum">01</b>
+  </button>
+</div>
 
+<script src="/js/art.js"></script>
 <script src="/js/app.js"></script>
 </body>
 </html>

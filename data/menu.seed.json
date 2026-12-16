@@ -572,7 +572,7 @@
    "theme": "light",
    "layout": "list",
    "title": "pill",
-   "art": "",
+   "art": "croissant",
    "box": true,
    "badge": null,
    "items": [
@@ -652,7 +652,7 @@
    "theme": "light",
    "layout": "list",
    "title": "pill",
-   "art": "",
+   "art": "wheat",
    "box": true,
    "badge": null,
    "items": [
