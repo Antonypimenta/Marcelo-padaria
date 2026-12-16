@@ -23,7 +23,6 @@
  "categories": [
   {
    "id": "cafes",
-   "icon": "☕",
    "name": {
     "pt": "Cafés e Leites",
     "en": "Coffee & Milk",
@@ -175,7 +174,6 @@
   },
   {
    "id": "cremosas",
-   "icon": "🍫",
    "name": {
     "pt": "Cremosas Nescafé",
     "en": "Nescafé Creamy Drinks",
@@ -293,7 +291,6 @@
   },
   {
    "id": "paes",
-   "icon": "🥖",
    "name": {
     "pt": "Pães e Sanduíches",
     "en": "Breads & Sandwiches",
@@ -496,7 +493,6 @@
   },
   {
    "id": "extras",
-   "icon": "➕",
    "name": {
     "pt": "Extras",
     "en": "Extras",
@@ -563,7 +559,6 @@
   },
   {
    "id": "omeletes",
-   "icon": "🍳",
    "name": {
     "pt": "Omeletes",
     "en": "Omelettes",
@@ -596,7 +591,6 @@
   },
   {
    "id": "combos",
-   "icon": "🧺",
    "name": {
     "pt": "Combos de Café",
     "en": "Breakfast Combos",
@@ -697,7 +691,6 @@
   },
   {
    "id": "acomp",
-   "icon": "🍽️",
    "name": {
     "pt": "Acompanhamentos",
     "en": "Sides",
@@ -798,7 +791,6 @@
   },
   {
    "id": "lanches",
-   "icon": "🍔",
    "name": {
     "pt": "Hambúrguer e Hot Dog",
     "en": "Burgers & Hot Dogs",

@@ -3,44 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mais que Pão · Cardápio</title>
+<title>Mais que Pão</title>
 <meta name="description" content="Cardápio digital da padaria Mais que Pão – Angra dos Reis">
-<meta name="theme-color" content="#3b2416">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥖</text></svg>">
+<meta name="theme-color" content="#f4ede1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23231912'/><text x='32' y='45' font-size='38' text-anchor='middle' fill='%23f4ede1' font-family='Georgia,serif'>M</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
-<header class="hero">
+<header class="top">
+  <span class="brand" id="shopName">Mais que Pão</span>
   <div class="lang" role="group" aria-label="Idioma / Language">
     <button data-lang="pt" aria-label="Português">PT</button>
     <button data-lang="en" aria-label="English">EN</button>
     <button data-lang="es" aria-label="Español">ES</button>
   </div>
-  <div class="hero-inner">
-    <div class="badge">🌾</div>
-    <h1 id="shopName">Mais que Pão</h1>
-    <p id="tagline" class="tagline"></p>
-  </div>
-  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C240 70 480 0 720 25 S1200 60 1440 20 V60 H0Z"/></svg>
 </header>
 
-<nav class="bar" aria-label="Categorias">
-  <div class="search">
+<section class="intro">
+  <h1 id="title">Cardápio</h1>
+  <p id="tagline" class="tagline"></p>
+  <label class="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" autocomplete="off">
-  </div>
-  <div id="chips" class="chips"></div>
-</nav>
+  </label>
+</section>
 
-<main id="menu" aria-live="polite"><p class="loading">…</p></main>
+<div class="layout">
+  <nav id="chips" class="nav" aria-label="Categorias"></nav>
+  <main id="menu" aria-live="polite"></main>
+</div>
 
 <footer class="foot">
-  <div id="notice" class="notice"></div>
-  <div id="contacts" class="contacts"></div>
-  <p class="made">🥖 <span id="footName"></span></p>
+  <div class="foot-in">
+    <p class="foot-name" id="footName"></p>
+    <div id="contacts" class="contacts"></div>
+    <p id="notice" class="notice"></p>
+  </div>
 </footer>
 <script src="/js/app.js"></script>
 </body>

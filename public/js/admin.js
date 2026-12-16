@@ -1,12 +1,12 @@
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const LANGS = [['pt', '🇧🇷 Português'], ['en', '🇺🇸 English'], ['es', '🇪🇸 Español']];
+const LANGS = [['pt', 'Português'], ['en', 'English'], ['es', 'Español']];
 let token = sessionStorage.getItem('tk') || '', M, dirty = false, openIds = new Set();
 
 const uid = () => 'x' + Math.random().toString(36).slice(2, 9);
 const blankT = () => ({ pt: '', en: '', es: '' });
 function toast(msg, bad) { const t = $('#toast'); t.textContent = msg; t.className = 'toast on' + (bad ? ' bad' : ''); clearTimeout(toast.h); toast.h = setTimeout(() => (t.className = 'toast'), 2600); }
-function setDirty(v) { dirty = v; $('#save').disabled = !v; $('#state').textContent = v ? '● Alterações não salvas' : 'Tudo salvo'; }
+function setDirty(v) { dirty = v; $('#save').disabled = !v; $('#state').textContent = v ? 'Alterações não salvas' : 'Tudo salvo'; }
 
 async function call(path, opt = {}) {
   const r = await fetch(path, { ...opt, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token } });
@@ -29,7 +29,7 @@ $('#loginForm').onsubmit = async (e) => {
 };
 $('#logout').onclick = () => { if (!dirty || confirm('Há alterações não salvas. Sair mesmo assim?')) logout(); };
 $('#save').onclick = async () => {
-  try { M = await call('/api/menu', { method: 'PUT', body: JSON.stringify(M) }); setDirty(false); draw(); toast('✅ Cardápio atualizado!'); }
+  try { M = await call('/api/menu', { method: 'PUT', body: JSON.stringify(M) }); setDirty(false); draw(); toast('Cardápio atualizado'); }
   catch (err) { toast(err.message, true); }
 };
 addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
@@ -63,23 +63,22 @@ function item(c, i) {
       <div class="sub">Descrição / ingredientes</div>
       <div class="tri">${LANGS.map(([l, n]) => `<label>${n}<textarea data-f="desc.${l}">${esc(i.desc[l])}</textarea></label>`).join('')}</div>
       <div class="photo">${i.image ? `<img src="${esc(i.image)}" alt="">` : '<span>Sem foto</span>'}
-        <label class="btn">📷 ${i.image ? 'Trocar foto' : 'Enviar foto'}<input type="file" accept="image/*" data-up hidden></label>
+        <label class="btn">${i.image ? 'Trocar foto' : 'Enviar foto'}<input type="file" accept="image/*" data-up hidden></label>
         ${i.image ? '<button class="btn danger" data-a="delimg">Remover foto</button>' : ''}</div>
-      <label class="sw"><input type="checkbox" data-f="featured" ${i.featured ? 'checked' : ''}> ★ Destacar este item</label>
+      <label class="sw"><input type="checkbox" data-f="featured" ${i.featured ? 'checked' : ''}> Destacar este item</label>
       <div class="sub">Opções com preços diferentes (ex.: tamanhos). Se usar, o preço único é ignorado.</div>
-      ${i.options.map((p, n) => `<div class="opt-row" data-o="${n}">${LANGS.map(([l]) => `<input data-of="label.${l}" value="${esc(p.label[l])}" placeholder="${l.toUpperCase()}">`).join('')}<input data-of="price" inputmode="decimal" value="${p.price != null ? p.price.toFixed(2).replace('.', ',') : ''}" placeholder="0,00"><button class="mini" data-a="delopt">✕</button></div>`).join('')}
-      <div><button class="btn" data-a="addopt">+ Opção</button> <button class="btn danger" data-a="del">🗑 Excluir item</button></div>
+      ${i.options.map((p, n) => `<div class="opt-row" data-o="${n}">${LANGS.map(([l]) => `<input data-of="label.${l}" value="${esc(p.label[l])}" placeholder="${l.toUpperCase()}">`).join('')}<input data-of="price" inputmode="decimal" value="${p.price != null ? p.price.toFixed(2).replace('.', ',') : ''}" placeholder="0,00"><button class="mini" data-a="delopt">Remover</button></div>`).join('')}
+      <div><button class="btn" data-a="addopt">+ Opção</button> <button class="btn danger" data-a="del">Excluir item</button></div>
     </div></div>`;
 }
 
 function draw() {
   $('#cats').innerHTML = M.categories.map((c, ci) => `<section class="cat" data-c="${c.id}">
-    <div class="cat-h"><input class="ico" data-cf="icon" value="${esc(c.icon)}" title="Emoji">
-      <input class="nm" data-cf="name.pt" value="${esc(c.name.pt)}" placeholder="Categoria (PT)">
+    <div class="cat-h"><input class="nm" data-cf="name.pt" value="${esc(c.name.pt)}" placeholder="Categoria (PT)">
       <input class="nm" data-cf="name.en" value="${esc(c.name.en)}" placeholder="Category (EN)">
       <input class="nm" data-cf="name.es" value="${esc(c.name.es)}" placeholder="Categoría (ES)">
       <button class="mini" data-a="cup" ${ci === 0 ? 'disabled' : ''}>↑</button><button class="mini" data-a="cdown" ${ci === M.categories.length - 1 ? 'disabled' : ''}>↓</button>
-      <button class="mini" data-a="cdel">🗑</button></div>
+      <button class="mini" data-a="cdel">Excluir</button></div>
     ${c.items.length ? c.items.map((i) => item(c, i)).join('') : '<p class="empty-cat">Nenhum item nesta categoria.</p>'}
     <button class="btn add" data-a="additem">+ Adicionar item</button></section>`).join('');
   filter();
@@ -112,7 +111,7 @@ $('#cats').addEventListener('click', (e) => {
     else if (a === 'delopt') i.options.splice(+b.closest('.opt-row').dataset.o, 1); }
   setDirty(true); const y = scrollY; draw(); scrollTo(0, y);
 });
-$('#addCat').onclick = () => { M.categories.push({ id: uid(), icon: '🍞', name: blankT(), desc: blankT(), items: [] }); setDirty(true); draw(); scrollTo(0, document.body.scrollHeight); };
+$('#addCat').onclick = () => { M.categories.push({ id: uid(), name: blankT(), desc: blankT(), items: [] }); setDirty(true); draw(); scrollTo(0, document.body.scrollHeight); };
 $('#applyPct').onclick = () => {
   const p = parseFloat($('#pct').value); if (!Number.isFinite(p) || !p) return;
   if (!confirm(`Alterar TODOS os preços em ${p}%?`)) return;
