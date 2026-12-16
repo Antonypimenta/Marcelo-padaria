@@ -86,12 +86,20 @@ body:not(.is-loading) .hero-lang{animation:in .9s var(--ease) 1.2s forwards}
 .swap{position:relative;height:0;z-index:3;pointer-events:none}
 .swap i{position:absolute;left:-6%;right:-6%;bottom:0;height:clamp(44px,9vw,90px);background:var(--dark);border-radius:50% 50% 0 0/100% 100% 0 0;transform-origin:50% 100%;transform:scaleY(calc(1 - var(--p,0)));will-change:transform}
 .swap.to-light i{background:var(--light)}
-.swap i::after{content:"";position:absolute;left:0;right:0;top:0;border-top:3px dotted var(--red);border-radius:50% 50% 0 0/100% 100% 0 0;height:100%;opacity:calc(1 - var(--p,0))}
+.swap::before{content:"";position:absolute;left:-6%;right:-6%;bottom:0;height:clamp(58px,12vw,118px);background:var(--red);border-radius:50% 50% 0 0/100% 100% 0 0;transform-origin:50% 100%;transform:scaleY(max(0,calc(1 - var(--p,0) * 1.45)))}
+html{scrollbar-width:thin;scrollbar-color:var(--red) var(--dark)}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:99px;border:3px solid var(--dark)}
+::-webkit-scrollbar-thumb:hover{background:#ef4a22}
 .boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 40px;margin-top:22px}
 .box.wide{grid-column:1/-1}
 .ttl{font-family:var(--serif);font-weight:700;line-height:1.05;font-size:clamp(2.2rem,6.4vw,3.7rem);margin-bottom:26px}
 .ttl.pill{display:inline-block;background:var(--red);color:#fff;padding:.08em .6em .16em;border-radius:99px}
-.sec>.wrap>.ttl.pill{margin-left:calc(var(--pad) * -1);border-radius:0 99px 99px 0;padding-left:var(--pad)}
+.sec>.wrap>.ttl.pill,.sec>.wrap>.ttlrow>.ttl.pill{margin-left:calc(var(--pad) * -1);border-radius:0 99px 99px 0;padding-left:var(--pad)}
+.ttlrow{display:flex;align-items:center;gap:6px 14px;margin-bottom:26px}
+.ttlrow>.ttl{margin-bottom:0}
+.ttlrow>.art{width:76px;margin:0}
 .box .ttl{font-size:clamp(1.7rem,4.6vw,2.4rem);margin-bottom:6px}
 .box .ttl.pill{font-size:clamp(1.4rem,3.6vw,1.9rem)}
 .badge{display:inline-block;vertical-align:middle;margin-left:10px;background:var(--red);color:#fff;font-family:var(--sans);font-weight:700;font-size:.8rem;letter-spacing:.02em;padding:6px 12px;border-radius:9px}
@@ -146,7 +154,7 @@ body:not(.is-loading) .hero-lang{animation:in .9s var(--ease) 1.2s forwards}
 /* Celular primeiro: o selo vai no canto, abaixo da lista; dentro de cartões branco, "pousa" na borda de cima */
 .list-wrap{flex-direction:column;gap:6px}
 .list-wrap{position:relative}
-.sec>.wrap>.list-wrap>.art{position:absolute;right:0;top:-96px;width:84px;margin:0}
+.sec>.wrap>.list-wrap>.art.lw{display:none}
 .box>.list-wrap>.art{position:absolute;right:0;top:-76px;width:70px;margin:0}
 .panel-card{position:relative}
 .panel-card>.list-wrap{position:static}
@@ -156,7 +164,9 @@ body:not(.is-loading) .hero-lang{animation:in .9s var(--ease) 1.2s forwards}
 .box:has(>.panel-card>.list-wrap>.art)>.ttl,.box:has(>.panel-card>.list-wrap>.art)>.brandhd .ttl{padding-right:124px}
 @media(min-width:760px){
   .list-wrap{flex-direction:row;gap:clamp(14px,3vw,44px)}
-  .sec>.wrap>.list-wrap>.art{right:auto;position:sticky;top:calc(var(--nav) + 28px);align-self:flex-start;width:clamp(150px,19vw,250px);margin:0}
+  .ttlrow>.art.tt{display:none}
+  .lay-cards .ttlrow>.art.tt{display:block;width:clamp(96px,11vw,130px)}
+  .sec>.wrap>.list-wrap>.art.lw{display:block;right:auto;position:sticky;top:calc(var(--nav) + 28px);align-self:flex-start;width:clamp(150px,19vw,250px);margin:0}
   .box>.list-wrap>.art{position:static;width:clamp(120px,14vw,170px);align-self:flex-start;margin:0}
   .panel-card:has(>.list-wrap>.art){padding-top:28px}
   .panel-card>.list-wrap>.art{position:static;width:clamp(130px,15vw,190px)}
@@ -190,7 +200,16 @@ body:not(.is-loading) .hero-lang{animation:in .9s var(--ease) 1.2s forwards}
 @media(min-width:760px){.cards{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));max-width:calc(var(--cols,4) * 236px);margin:0 auto}}
 .fig{text-align:center}
 .fig .ph{position:relative;width:min(100%,168px);aspect-ratio:1;margin:12px auto 0}
-.fig .ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 8px 22px rgba(49,30,32,.18);transition:transform .5s var(--ease)}
+.fig .ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 8px 22px rgba(49,30,32,.18);transition:transform .5s var(--ease);clip-path:circle(0% at 50% 50%)}
+.fig.in .ph img{clip-path:circle(75% at 50% 50%);animation:phin 1.2s var(--ease) calc(var(--d,0s) + .12s) backwards}
+.fig .ph::before{content:"";position:absolute;inset:-9px;border:2.5px dotted var(--red);border-radius:50%;opacity:0;pointer-events:none}
+.fig.in .ph::before{animation:phring 1.4s var(--ease) calc(var(--d,0s) + .25s) forwards,ringspin 40s linear calc(var(--d,0s) + 1.7s) infinite}
+.fig.noimg .ph::before{display:none}
+.fig.in .tag{animation:tagin .7s var(--ease) calc(var(--d,0s) + .55s) backwards}
+.fig.in .ds{animation:fade .8s ease calc(var(--d,0s) + .7s) backwards}
+@keyframes phin{from{clip-path:circle(0% at 50% 50%);transform:scale(1.4) rotate(-8deg);filter:saturate(.4) brightness(1.15)}60%{filter:none}to{clip-path:circle(75% at 50% 50%);transform:none}}
+@keyframes phring{from{opacity:0;transform:scale(.55) rotate(-120deg)}to{opacity:.85;transform:none}}
+@keyframes tagin{from{opacity:0;transform:translateX(-16px) rotate(-6deg)}to{opacity:1;transform:none}}
 .fig:hover .ph img{transform:scale(1.06) rotate(-2deg)}
 .tag{position:absolute;top:-10px;left:-14px;z-index:1;max-width:130%;background:var(--red);color:#fff;padding:6px 11px;border-radius:8px;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;text-align:left}
 .fig:nth-child(even) .tag{background:#f0a090;color:var(--red-d)}
@@ -254,7 +273,7 @@ body.is-loading .wheel-wrap{visibility:hidden}
 .rv.in{opacity:1;transform:none}
 .ttl.rv{transform:translateX(-46px)}
 .ttl.rv.in{transform:none}
-.fig.rv{transform:translateY(30px) scale(.88)}
+.fig.rv{transform:translateY(22px)}
 .fig.rv.in .price{animation:pop .6s var(--ease) .3s both}
 .art.rv{transform:translateX(30px) rotate(4deg)}
 .art.rv.in,.fig.rv.in,.ttl.rv.in{transform:none}

@@ -214,7 +214,7 @@
    "theme": "light",
    "layout": "list",
    "title": "plain",
-   "art": "cup",
+   "art": "latte",
    "box": true,
    "badge": 10.99,
    "items": [
@@ -350,7 +350,7 @@
    "theme": "light",
    "layout": "list",
    "title": "pill",
-   "art": "sandwich",
+   "art": "panini",
    "box": false,
    "badge": null,
    "items": [
@@ -698,7 +698,7 @@
    "theme": "dark",
    "layout": "cards",
    "title": "plain",
-   "art": "",
+   "art": "coffee-tray",
    "box": false,
    "badge": null,
    "items": [
@@ -938,7 +938,7 @@
    "theme": "dark",
    "layout": "cards",
    "title": "plain",
-   "art": "",
+   "art": "burger",
    "box": false,
    "badge": null,
    "items": [

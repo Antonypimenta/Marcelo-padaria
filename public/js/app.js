@@ -18,10 +18,11 @@ function groupSections(cats) {
   return out;
 }
 
-function artHtml(key) {
+function artHtml(key, cls = '') {
   const svg = window.artSvg ? window.artSvg(key) : '';
-  return svg ? `<div class="art rv" aria-hidden="true">${svg}</div>` : '';
+  return svg ? `<div class="art ${cls} rv" aria-hidden="true">${svg}</div>` : '';
 }
+const titleRow = (c) => { const a = artHtml(c.art, 'tt'); return a ? `<div class="ttlrow">${title(c)}${a}</div>` : title(c); };
 
 const priceHtml = (n) => `<b class="pr"><small>R$</small>${new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2 }).format(n)}</b>`;
 function listBody(c) {
@@ -33,7 +34,7 @@ function listBody(c) {
     if (!hasPrice && i.price == null && !i.options.length) return `<li class="row bullet rv${off ? ' off' : ''}"><span class="nm">${name}${d}</span></li>`;
     return `<li class="row rv${off ? ' off' : ''}"><span class="nm">${name}${d}${opts}</span>${hasPrice ? `<i class="dots"></i>${priceHtml(i.price)}` : ''}</li>`;
   }).join('');
-  return `<div class="list-wrap"><ul class="list">${rows}</ul>${artHtml(c.art)}</div>`;
+  return `<div class="list-wrap"><ul class="list">${rows}</ul>${artHtml(c.art, 'lw')}</div>`;
 }
 
 function cardsBody(c) {
@@ -72,8 +73,8 @@ function render() {
 
   $('#navLinks').innerHTML = secs.map(({ main }) => `<a href="#sec-${esc(main.id)}" data-id="${esc(main.id)}">${esc(L(main.short) || L(main.name))}</a>`).join('');
   $('#menu').innerHTML = secs.map(({ main, boxes }, si) => `${si === 0 || secs[si - 1].main.theme !== main.theme ? `<div class="swap to-${main.theme}" aria-hidden="true"><i></i></div>` : ''}
-    <section class="sec ${main.theme}" id="sec-${esc(main.id)}" data-id="${esc(main.id)}"><div class="wrap">
-      ${title(main)}${body(main, main.theme, false)}
+    <section class="sec ${main.theme} lay-${main.layout}" id="sec-${esc(main.id)}" data-id="${esc(main.id)}"><div class="wrap">
+      ${titleRow(main)}${body(main, main.theme, false)}
       ${boxes.length ? `<div class="boxes">${boxes.map((b) => `<div class="box ${b.layout === 'cards' ? 'wide' : ''}">${title(b)}${body(b, main.theme, true)}</div>`).join('')}</div>` : ''}
     </div></section>`).join('');
 
@@ -164,7 +165,7 @@ document.addEventListener('click', (e) => {
 const started = performance.now();
 const quick = sessionStorage.getItem('seen');
 function openSite() {
-  const wait = Math.max(0, (quick ? 900 : 2700) - (performance.now() - started));
+  const wait = Math.max(0, (quick ? 1550 : 3000) - (performance.now() - started));
   setTimeout(() => {
     sessionStorage.setItem('seen', '1');
     document.body.classList.remove('is-loading'); $('#splash').classList.add('hide');
