@@ -17,6 +17,8 @@ function render() {
   document.title = s.name + ' · ' + t.menu;
   $('#title').textContent = t.menu;
   $('#shopName').textContent = s.name; $('#footName').textContent = s.name;
+  const lg = $('#logo'); lg.hidden = !s.logo; if (s.logo) { lg.src = s.logo; lg.alt = s.name; } $('#shopName').hidden = !!s.logo;
+  const cv = $('#cover'); cv.hidden = !s.cover; if (s.cover) cv.src = s.cover;
   $('#tagline').textContent = L(s.tagline); $('#notice').textContent = L(s.notice);
   $('#q').placeholder = t.search;
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));

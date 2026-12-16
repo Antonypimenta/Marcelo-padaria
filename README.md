@@ -30,3 +30,6 @@ Segurança: a tabela tem RLS ligado sem policies; o navegador nunca fala direto 
 
 ## Personalizar para outro cliente
 Edite `data/menu.seed.json` (cardápio inicial), cores em `public/css/app.css` (`:root`) e o nome em `public/index.html`.
+
+## Imagens e logo
+`public/img/` guarda o logo, a capa e as fotos iniciais dos itens. No painel o dono troca logo, capa e fotos (Dados da padaria / Detalhes do item).

@@ -38,7 +38,8 @@ function drawCfg() {
   const s = M.settings;
   const f = (k, label, ph = '') => `<label>${label}<input data-s="${k}" value="${esc(s[k])}" placeholder="${ph}"></label>`;
   const tf = (k, label, ta) => `<div class="tri" style="grid-column:1/-1">${LANGS.map(([l, n]) => `<label>${label} · ${n}${ta ? `<textarea data-st="${k}.${l}">${esc(s[k][l])}</textarea>` : `<input data-st="${k}.${l}" value="${esc(s[k][l])}">`}</label>`).join('')}</div>`;
-  $('#cfgBody').innerHTML = f('name', 'Nome') + f('instagram', 'Instagram (sem @)') + f('whatsapp', 'WhatsApp (com DDD, ex: 5524999999999)') + f('address', 'Endereço') +
+  const pic = (k, label) => `<div class="photo" style="grid-column:1/-1">${s[k] ? `<img src="${esc(s[k])}" alt="" style="${k === 'cover' ? 'width:160px;height:68px' : 'object-fit:contain;background:#fff'}">` : '<span>Sem imagem</span>'}<label class="btn">${label}<input type="file" accept="image/*" data-pic="${k}" hidden></label>${s[k] ? `<button class="btn danger" data-clr="${k}">Remover</button>` : ''}</div>`;
+  $('#cfgBody').innerHTML = pic('logo', s.logo ? 'Trocar logo' : 'Enviar logo (PNG com fundo transparente)') + pic('cover', s.cover ? 'Trocar foto de capa' : 'Enviar foto de capa') + f('name', 'Nome') + f('instagram', 'Instagram (sem @)') + f('whatsapp', 'WhatsApp (com DDD, ex: 5524999999999)') + f('address', 'Endereço') +
     tf('tagline', 'Frase de boas-vindas', true) + tf('hours', 'Horário de funcionamento') + tf('notice', 'Aviso no rodapé');
 }
 $('#cfgBody').addEventListener('input', (e) => {
@@ -127,11 +128,11 @@ $('#find').oninput = filter;
 start();
 
 // ---- Upload de foto (reduz no navegador antes de enviar) ----
-async function shrink(file, max = 900) {
+async function shrink(file, max = 900, png = false) {
   const bmp = await createImageBitmap(file); const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
   const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-  return new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.82));
+  return new Promise((ok) => (png ? c.toBlob(ok, 'image/png') : c.toBlob(ok, 'image/jpeg', 0.82)));
 }
 $('#cats').addEventListener('change', async (e) => {
   const t = e.target; if (!('up' in t.dataset) || !t.files[0]) return;
@@ -156,3 +157,14 @@ function drawQR() {
 $('#qrUrl').value = location.origin + '/'; $('#qrUrl').addEventListener('input', drawQR); drawQR();
 $('#qrDown').onclick = () => { const a = document.createElement('a'); a.download = 'qrcode-cardapio.png'; a.href = $('#qrCanvas').toDataURL('image/png'); a.click(); };
 $('#qrPrint').onclick = () => { const w = open('', '_blank'); w.document.write(`<title>QR Code</title><body style="text-align:center;font-family:sans-serif;padding:40px"><h1>Cardápio</h1><p>Aponte a câmera do celular</p><img src="${$('#qrCanvas').toDataURL()}" style="width:420px"><script>onload=()=>print()<\/script>`); w.document.close(); };
+
+$('#cfgBody').addEventListener('change', async (e) => {
+  const t = e.target, k = t.dataset.pic; if (!k || !t.files[0]) return; toast('Enviando imagem…');
+  try {
+    const png = k === 'logo', blob = await shrink(t.files[0], png ? 700 : 1600, png);
+    const data = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.readAsDataURL(blob); });
+    M.settings[k] = (await call('/api/upload', { method: 'POST', body: JSON.stringify({ data, type: png ? 'image/png' : 'image/jpeg' }) })).url;
+    setDirty(true); drawCfg(); toast('Imagem enviada. Clique em Salvar para publicar.');
+  } catch (err) { toast(err.message || 'Falha no envio', true); }
+});
+$('#cfgBody').addEventListener('click', (e) => { const k = e.target.dataset.clr; if (k) { M.settings[k] = ''; setDirty(true); drawCfg(); } });

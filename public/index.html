@@ -6,7 +6,7 @@
 <title>Mais que Pão</title>
 <meta name="description" content="Cardápio digital da padaria Mais que Pão – Angra dos Reis">
 <meta name="theme-color" content="#f4ede1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23231912'/><text x='32' y='45' font-size='38' text-anchor='middle' fill='%23f4ede1' font-family='Georgia,serif'>M</text></svg>">
+<link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 </head>
 <body>
 <header class="top">
-  <span class="brand" id="shopName">Mais que Pão</span>
+  <a class="brand" href="/" aria-label="Mais que Pão"><img id="logo" alt="" hidden><span id="shopName">Mais que Pão</span></a>
   <div class="lang" role="group" aria-label="Idioma / Language">
     <button data-lang="pt" aria-label="Português">PT</button>
     <button data-lang="en" aria-label="English">EN</button>
@@ -30,6 +30,7 @@
     <input id="q" type="search" autocomplete="off">
   </label>
 </section>
+<div class="cover-wrap"><img id="cover" class="cover" alt="" hidden></div>
 
 <div class="layout">
   <nav id="chips" class="nav" aria-label="Categorias"></nav>

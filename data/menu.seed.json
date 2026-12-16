@@ -18,7 +18,9 @@
    "pt": "Valores sujeitos a alteração.",
    "en": "Prices subject to change.",
    "es": "Precios sujetos a cambio."
-  }
+  },
+  "logo": "/img/logo.png",
+  "cover": "/img/cover.jpg"
  },
  "categories": [
   {
@@ -317,7 +319,8 @@
      "price": 2.85,
      "options": [],
      "available": true,
-     "featured": false
+     "featured": false,
+     "image": "/img/items/i15.jpg"
     },
     {
      "id": "i16",
@@ -351,7 +354,8 @@
      "price": 6.5,
      "options": [],
      "available": true,
-     "featured": false
+     "featured": false,
+     "image": "/img/items/i17.jpg"
     },
     {
      "id": "i18",
@@ -402,7 +406,8 @@
      "price": 7.7,
      "options": [],
      "available": true,
-     "featured": false
+     "featured": false,
+     "image": "/img/items/i20.jpg"
     },
     {
      "id": "i21",
@@ -585,7 +590,8 @@
      "price": 14.85,
      "options": [],
      "available": true,
-     "featured": false
+     "featured": false,
+     "image": "/img/items/i29.jpg"
     }
    ]
   },
@@ -617,7 +623,8 @@
      "price": 28.6,
      "options": [],
      "available": true,
-     "featured": false
+     "featured": false,
+     "image": "/img/items/i30.jpg"
     },
     {
      "id": "i31",
@@ -717,7 +724,8 @@
      "price": 8.8,
      "options": [],
      "available": true,
-     "featured": false
+     "featured": false,
+     "image": "/img/items/i35.jpg"
     },
     {
      "id": "i36",
@@ -734,7 +742,8 @@
      "price": 10.8,
      "options": [],
      "available": true,
-     "featured": false
+     "featured": false,
+     "image": "/img/items/i36.jpg"
     },
     {
      "id": "i37",
@@ -751,7 +760,8 @@
      "price": 13.2,
      "options": [],
      "available": true,
-     "featured": false
+     "featured": false,
+     "image": "/img/items/i37.jpg"
     },
     {
      "id": "i38",
@@ -768,7 +778,8 @@
      "price": 9.9,
      "options": [],
      "available": true,
-     "featured": false
+     "featured": false,
+     "image": "/img/items/i38.jpg"
     },
     {
      "id": "i39",
@@ -785,7 +796,8 @@
      "price": 17.6,
      "options": [],
      "available": true,
-     "featured": false
+     "featured": false,
+     "image": "/img/items/i39.jpg"
     }
    ]
   },
@@ -817,7 +829,8 @@
      "price": 13.2,
      "options": [],
      "available": true,
-     "featured": false
+     "featured": false,
+     "image": "/img/items/i40.jpg"
     },
     {
      "id": "i41",
@@ -834,7 +847,8 @@
      "price": 17.0,
      "options": [],
      "available": true,
-     "featured": false
+     "featured": false,
+     "image": "/img/items/i41.jpg"
     },
     {
      "id": "i42",
@@ -851,7 +865,8 @@
      "price": 17.0,
      "options": [],
      "available": true,
-     "featured": false
+     "featured": false,
+     "image": "/img/items/i42.jpg"
     },
     {
      "id": "i43",
@@ -868,7 +883,8 @@
      "price": 10.9,
      "options": [],
      "available": true,
-     "featured": false
+     "featured": false,
+     "image": "/img/items/i43.jpg"
     }
    ]
   }
