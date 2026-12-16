@@ -1,0 +1,9 @@
+{
+  "name": "cardapio-mais-que-pao",
+  "version": "1.0.0",
+  "description": "Cardápio digital da padaria Mais que Pão, com painel de edição e tradução",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}

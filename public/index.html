@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mais que Pão · Cardápio</title>
+<meta name="description" content="Cardápio digital da padaria Mais que Pão – Angra dos Reis">
+<meta name="theme-color" content="#3b2416">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="hero">
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button data-lang="pt" aria-label="Português">PT</button>
+    <button data-lang="en" aria-label="English">EN</button>
+    <button data-lang="es" aria-label="Español">ES</button>
+  </div>
+  <div class="hero-inner">
+    <div class="badge">🌾</div>
+    <h1 id="shopName">Mais que Pão</h1>
+    <p id="tagline" class="tagline"></p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C240 70 480 0 720 25 S1200 60 1440 20 V60 H0Z"/></svg>
+</header>
+
+<nav class="bar" aria-label="Categorias">
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" autocomplete="off">
+  </div>
+  <div id="chips" class="chips"></div>
+</nav>
+
+<main id="menu" aria-live="polite"><p class="loading">…</p></main>
+
+<footer class="foot">
+  <div id="notice" class="notice"></div>
+  <div id="contacts" class="contacts"></div>
+  <p class="made">🥖 <span id="footName"></span></p>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

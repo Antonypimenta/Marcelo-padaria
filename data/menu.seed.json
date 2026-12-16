@@ -1,0 +1,884 @@
+{
+ "settings": {
+  "name": "Mais que Pão",
+  "tagline": {
+   "pt": "Bem-vindo, fique à vontade para saborear muito mais que pão",
+   "en": "Welcome, make yourself at home and enjoy much more than bread",
+   "es": "Bienvenido, siéntase como en casa y disfrute de mucho más que pan"
+  },
+  "address": "Av. Luigi Amendola, 190 – Parque das Palmeiras – Angra dos Reis",
+  "instagram": "padariamaisquepao",
+  "whatsapp": "",
+  "hours": {
+   "pt": "",
+   "en": "",
+   "es": ""
+  },
+  "notice": {
+   "pt": "Valores sujeitos a alteração.",
+   "en": "Prices subject to change.",
+   "es": "Precios sujetos a cambio."
+  }
+ },
+ "categories": [
+  {
+   "id": "cafes",
+   "icon": "☕",
+   "name": {
+    "pt": "Cafés e Leites",
+    "en": "Coffee & Milk",
+    "es": "Cafés y Leches"
+   },
+   "desc": {
+    "pt": "",
+    "en": "",
+    "es": ""
+   },
+   "items": [
+    {
+     "id": "i1",
+     "name": {
+      "pt": "Café",
+      "en": "Espresso",
+      "es": "Café"
+     },
+     "desc": {
+      "pt": "Curto, 90ml",
+      "en": "Short, 90ml",
+      "es": "Corto, 90ml"
+     },
+     "price": 3.5,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i2",
+     "name": {
+      "pt": "Café Longo",
+      "en": "Long Coffee",
+      "es": "Café Largo"
+     },
+     "desc": {
+      "pt": "180ml",
+      "en": "180ml",
+      "es": "180ml"
+     },
+     "price": 4.3,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i3",
+     "name": {
+      "pt": "Pingado",
+      "en": "Coffee with a splash of milk",
+      "es": "Cortado"
+     },
+     "desc": {
+      "pt": "90ml",
+      "en": "90ml",
+      "es": "90ml"
+     },
+     "price": 4.1,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i4",
+     "name": {
+      "pt": "Média",
+      "en": "Coffee with Milk (medium)",
+      "es": "Café con Leche (mediano)"
+     },
+     "desc": {
+      "pt": "180ml",
+      "en": "180ml",
+      "es": "180ml"
+     },
+     "price": 4.75,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i5",
+     "name": {
+      "pt": "Média Súper",
+      "en": "Coffee with Milk (large)",
+      "es": "Café con Leche (grande)"
+     },
+     "desc": {
+      "pt": "300ml",
+      "en": "300ml",
+      "es": "300ml"
+     },
+     "price": 5.95,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i6",
+     "name": {
+      "pt": "Nescau Longo",
+      "en": "Chocolate Milk (Nescau)",
+      "es": "Nescau Largo"
+     },
+     "desc": {
+      "pt": "300ml",
+      "en": "300ml",
+      "es": "300ml"
+     },
+     "price": 6.0,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i7",
+     "name": {
+      "pt": "Leite Curto",
+      "en": "Short Milk",
+      "es": "Leche Corta"
+     },
+     "desc": {
+      "pt": "90ml",
+      "en": "90ml",
+      "es": "90ml"
+     },
+     "price": 4.75,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i8",
+     "name": {
+      "pt": "Leite Longo",
+      "en": "Long Milk",
+      "es": "Leche Larga"
+     },
+     "desc": {
+      "pt": "300ml",
+      "en": "300ml",
+      "es": "300ml"
+     },
+     "price": 5.4,
+     "options": [],
+     "available": true,
+     "featured": false
+    }
+   ]
+  },
+  {
+   "id": "cremosas",
+   "icon": "🍫",
+   "name": {
+    "pt": "Cremosas Nescafé",
+    "en": "Nescafé Creamy Drinks",
+    "es": "Cremosas Nescafé"
+   },
+   "desc": {
+    "pt": "",
+    "en": "",
+    "es": ""
+   },
+   "items": [
+    {
+     "id": "i9",
+     "name": {
+      "pt": "Café Cappuccino",
+      "en": "Coffee Cappuccino",
+      "es": "Café Cappuccino"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 10.99,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i10",
+     "name": {
+      "pt": "Café com Leite",
+      "en": "Latte",
+      "es": "Café con Leche"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 10.99,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i11",
+     "name": {
+      "pt": "Nescau",
+      "en": "Nescau Hot Chocolate",
+      "es": "Nescau"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 10.99,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i12",
+     "name": {
+      "pt": "Alpino Cappuccino",
+      "en": "Alpino Cappuccino",
+      "es": "Alpino Cappuccino"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 10.99,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i13",
+     "name": {
+      "pt": "Achocolatado Alpino",
+      "en": "Alpino Hot Chocolate",
+      "es": "Chocolate Caliente Alpino"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 10.99,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i14",
+     "name": {
+      "pt": "Mokaccino Achocolatado Dois Frades",
+      "en": "Mochaccino with Dois Frades Chocolate",
+      "es": "Mokaccino con Chocolate Dois Frades"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 10.99,
+     "options": [],
+     "available": true,
+     "featured": false
+    }
+   ]
+  },
+  {
+   "id": "paes",
+   "icon": "🥖",
+   "name": {
+    "pt": "Pães e Sanduíches",
+    "en": "Breads & Sandwiches",
+    "es": "Panes y Sándwiches"
+   },
+   "desc": {
+    "pt": "",
+    "en": "",
+    "es": ""
+   },
+   "items": [
+    {
+     "id": "i15",
+     "name": {
+      "pt": "Pão com Manteiga",
+      "en": "Bread & Butter",
+      "es": "Pan con Mantequilla"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 2.85,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i16",
+     "name": {
+      "pt": "Pão com Polenguinho",
+      "en": "Bread with Cream Cheese",
+      "es": "Pan con Queso Crema"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 6.95,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i17",
+     "name": {
+      "pt": "Pão com Ovo",
+      "en": "Bread with Egg",
+      "es": "Pan con Huevo"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 6.5,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i18",
+     "name": {
+      "pt": "Sanduíche de Queijo Prato",
+      "en": "Prato Cheese Sandwich",
+      "es": "Sándwich de Queso Prato"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 7.4,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i19",
+     "name": {
+      "pt": "Sanduíche de Presunto",
+      "en": "Ham Sandwich",
+      "es": "Sándwich de Jamón"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 7.0,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i20",
+     "name": {
+      "pt": "Sanduíche de Queijo e Presunto",
+      "en": "Ham & Cheese Sandwich",
+      "es": "Sándwich de Jamón y Queso"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 7.7,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i21",
+     "name": {
+      "pt": "Sanduíche de Queijo Minas",
+      "en": "Minas Cheese Sandwich",
+      "es": "Sándwich de Queso Minas"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 7.4,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i22",
+     "name": {
+      "pt": "Sanduíche de Mortadela",
+      "en": "Mortadella Sandwich",
+      "es": "Sándwich de Mortadela"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 6.85,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i23",
+     "name": {
+      "pt": "Sanduíche de Salaminho",
+      "en": "Salami Sandwich",
+      "es": "Sándwich de Salame"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 16.5,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i24",
+     "name": {
+      "pt": "Sanduíche de Peito de Peru",
+      "en": "Turkey Breast Sandwich",
+      "es": "Sándwich de Pechuga de Pavo"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 9.9,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i25",
+     "name": {
+      "pt": "Sanduíche de Blanquet",
+      "en": "Blanquet (Cured Ham) Sandwich",
+      "es": "Sándwich de Blanquet"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 9.2,
+     "options": [],
+     "available": true,
+     "featured": false
+    }
+   ]
+  },
+  {
+   "id": "extras",
+   "icon": "➕",
+   "name": {
+    "pt": "Extras",
+    "en": "Extras",
+    "es": "Extras"
+   },
+   "desc": {
+    "pt": "",
+    "en": "",
+    "es": ""
+   },
+   "items": [
+    {
+     "id": "i26",
+     "name": {
+      "pt": "Opção Tostado",
+      "en": "Toasted",
+      "es": "Tostado"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 1.5,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i27",
+     "name": {
+      "pt": "Acréscimo de Recheio",
+      "en": "Extra Filling",
+      "es": "Relleno Extra"
+     },
+     "desc": {
+      "pt": "Frios ou salada",
+      "en": "Cold cuts or salad",
+      "es": "Fiambres o ensalada"
+     },
+     "price": 2.8,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i28",
+     "name": {
+      "pt": "Bacon",
+      "en": "Bacon",
+      "es": "Tocino"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 4.7,
+     "options": [],
+     "available": true,
+     "featured": false
+    }
+   ]
+  },
+  {
+   "id": "omeletes",
+   "icon": "🍳",
+   "name": {
+    "pt": "Omeletes",
+    "en": "Omelettes",
+    "es": "Tortillas"
+   },
+   "desc": {
+    "pt": "",
+    "en": "",
+    "es": ""
+   },
+   "items": [
+    {
+     "id": "i29",
+     "name": {
+      "pt": "Omelete Completo",
+      "en": "Full Omelette",
+      "es": "Tortilla Completa"
+     },
+     "desc": {
+      "pt": "Ovo, queijo, presunto, tomate e orégano",
+      "en": "Egg, cheese, ham, tomato and oregano",
+      "es": "Huevo, queso, jamón, tomate y orégano"
+     },
+     "price": 14.85,
+     "options": [],
+     "available": true,
+     "featured": false
+    }
+   ]
+  },
+  {
+   "id": "combos",
+   "icon": "🧺",
+   "name": {
+    "pt": "Combos de Café",
+    "en": "Breakfast Combos",
+    "es": "Combos de Desayuno"
+   },
+   "desc": {
+    "pt": "",
+    "en": "",
+    "es": ""
+   },
+   "items": [
+    {
+     "id": "i30",
+     "name": {
+      "pt": "Abraão",
+      "en": "Abraão",
+      "es": "Abraão"
+     },
+     "desc": {
+      "pt": "Pão com manteiga, café com leite (média), duas fatias de frios, uma fatia de bolo da casa, torrada com geleia e suco de laranja 500ml",
+      "en": "Bread & butter, coffee with milk (medium), two slices of cold cuts, a slice of house cake, toast with jam and 500ml orange juice",
+      "es": "Pan con mantequilla, café con leche (mediano), dos lonchas de fiambre, una porción de pastel de la casa, tostada con mermelada y jugo de naranja 500ml"
+     },
+     "price": 28.6,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i31",
+     "name": {
+      "pt": "Jurubaíba",
+      "en": "Jurubaíba",
+      "es": "Jurubaíba"
+     },
+     "desc": {
+      "pt": "Dois pães com manteiga, dois cafés com leite (média), quatro fatias de frios, duas fatias de bolo da casa, torrada com geleia e suco de laranja 500ml",
+      "en": "Two breads with butter, two coffees with milk (medium), four slices of cold cuts, two slices of house cake, toast with jam and 500ml orange juice",
+      "es": "Dos panes con mantequilla, dos cafés con leche (mediano), cuatro lonchas de fiambre, dos porciones de pastel de la casa, tostada con mermelada y jugo de naranja 500ml"
+     },
+     "price": 49.5,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i32",
+     "name": {
+      "pt": "Aventureiro",
+      "en": "Aventureiro",
+      "es": "Aventureiro"
+     },
+     "desc": {
+      "pt": "Pão com ovo, suco de laranja 500ml e café com leite (média)",
+      "en": "Bread with egg, 500ml orange juice and coffee with milk (medium)",
+      "es": "Pan con huevo, jugo de naranja 500ml y café con leche (mediano)"
+     },
+     "price": 24.2,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i33",
+     "name": {
+      "pt": "Araçatiba",
+      "en": "Araçatiba",
+      "es": "Araçatiba"
+     },
+     "desc": {
+      "pt": "Sanduíche de queijo minas, suco de laranja 500ml e café com leite (média)",
+      "en": "Minas cheese sandwich, 500ml orange juice and coffee with milk (medium)",
+      "es": "Sándwich de queso minas, jugo de naranja 500ml y café con leche (mediano)"
+     },
+     "price": 25.3,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i34",
+     "name": {
+      "pt": "Lopes Mendes",
+      "en": "Lopes Mendes",
+      "es": "Lopes Mendes"
+     },
+     "desc": {
+      "pt": "Omelete (ovo, queijo, presunto, tomate, orégano) e suco de laranja 500ml",
+      "en": "Omelette (egg, cheese, ham, tomato, oregano) and 500ml orange juice",
+      "es": "Tortilla (huevo, queso, jamón, tomate, orégano) y jugo de naranja 500ml"
+     },
+     "price": 28.0,
+     "options": [],
+     "available": true,
+     "featured": false
+    }
+   ]
+  },
+  {
+   "id": "acomp",
+   "icon": "🍽️",
+   "name": {
+    "pt": "Acompanhamentos",
+    "en": "Sides",
+    "es": "Acompañamientos"
+   },
+   "desc": {
+    "pt": "",
+    "en": "",
+    "es": ""
+   },
+   "items": [
+    {
+     "id": "i35",
+     "name": {
+      "pt": "Ovo Mexido (2 ovos)",
+      "en": "Scrambled Eggs (2 eggs)",
+      "es": "Huevos Revueltos (2 huevos)"
+     },
+     "desc": {
+      "pt": "",
+      "en": "",
+      "es": ""
+     },
+     "price": 8.8,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i36",
+     "name": {
+      "pt": "Parnaioca",
+      "en": "Parnaioca",
+      "es": "Parnaioca"
+     },
+     "desc": {
+      "pt": "Molho de cachorro-quente, acompanha pão francês",
+      "en": "Hot-dog sauce, served with French bread roll",
+      "es": "Salsa de perrito caliente, acompaña pan francés"
+     },
+     "price": 10.8,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i37",
+     "name": {
+      "pt": "Botinas",
+      "en": "Botinas",
+      "es": "Botinas"
+     },
+     "desc": {
+      "pt": "Pão francês, linguiça e molho especial",
+      "en": "French roll, sausage and special sauce",
+      "es": "Pan francés, longaniza y salsa especial"
+     },
+     "price": 13.2,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i38",
+     "name": {
+      "pt": "Pão com Linguiça",
+      "en": "Sausage Roll",
+      "es": "Pan con Longaniza"
+     },
+     "desc": {
+      "pt": "Pão francês, linguiça e molho especial",
+      "en": "French roll, sausage and special sauce",
+      "es": "Pan francés, longaniza y salsa especial"
+     },
+     "price": 9.9,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i39",
+     "name": {
+      "pt": "Pão com Linguiça Completo",
+      "en": "Loaded Sausage Roll",
+      "es": "Pan con Longaniza Completo"
+     },
+     "desc": {
+      "pt": "Pão francês, linguiça, molho especial, batata palha e salada",
+      "en": "French roll, sausage, special sauce, potato sticks and salad",
+      "es": "Pan francés, longaniza, salsa especial, papas fritas finas y ensalada"
+     },
+     "price": 17.6,
+     "options": [],
+     "available": true,
+     "featured": false
+    }
+   ]
+  },
+  {
+   "id": "lanches",
+   "icon": "🍔",
+   "name": {
+    "pt": "Hambúrguer e Hot Dog",
+    "en": "Burgers & Hot Dogs",
+    "es": "Hamburguesas y Hot Dogs"
+   },
+   "desc": {
+    "pt": "",
+    "en": "",
+    "es": ""
+   },
+   "items": [
+    {
+     "id": "i40",
+     "name": {
+      "pt": "Hambúrguer",
+      "en": "Burger",
+      "es": "Hamburguesa"
+     },
+     "desc": {
+      "pt": "Pão de hambúrguer, carne e molho especial",
+      "en": "Burger bun, beef patty and special sauce",
+      "es": "Pan de hamburguesa, carne y salsa especial"
+     },
+     "price": 13.2,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i41",
+     "name": {
+      "pt": "Hambúrguer X-Egg",
+      "en": "Egg Burger",
+      "es": "Hamburguesa X-Egg"
+     },
+     "desc": {
+      "pt": "Pão de hambúrguer, carne, ovo, queijo, molho especial, salada e batata palha",
+      "en": "Burger bun, beef patty, egg, cheese, special sauce, salad and potato sticks",
+      "es": "Pan de hamburguesa, carne, huevo, queso, salsa especial, ensalada y papas finas"
+     },
+     "price": 17.0,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i42",
+     "name": {
+      "pt": "Hambúrguer X-Salada",
+      "en": "Cheese & Salad Burger",
+      "es": "Hamburguesa X-Ensalada"
+     },
+     "desc": {
+      "pt": "Pão de hambúrguer, carne, queijo, molho especial, salada e batata palha",
+      "en": "Burger bun, beef patty, cheese, special sauce, salad and potato sticks",
+      "es": "Pan de hamburguesa, carne, queso, salsa especial, ensalada y papas finas"
+     },
+     "price": 17.0,
+     "options": [],
+     "available": true,
+     "featured": false
+    },
+    {
+     "id": "i43",
+     "name": {
+      "pt": "Hot Dog",
+      "en": "Hot Dog",
+      "es": "Hot Dog"
+     },
+     "desc": {
+      "pt": "Pão francês, molho de hot dog, maionese e batata palha",
+      "en": "French roll, hot-dog sauce, mayo and potato sticks",
+      "es": "Pan francés, salsa de hot dog, mayonesa y papas finas"
+     },
+     "price": 10.9,
+     "options": [],
+     "available": true,
+     "featured": false
+    }
+   ]
+  }
+ ]
+}
