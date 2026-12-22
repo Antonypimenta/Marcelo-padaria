@@ -83,7 +83,9 @@ body:not(.is-loading) .hero-lang{animation:in .9s var(--ease) 1.2s forwards}
 .sec.dark{background:var(--dark);color:#fff}
 .sec.light{background:var(--light);color:var(--dark)}
 .wrap{max-width:1040px;margin:0 auto;position:relative}
-.swap{position:relative;height:0;z-index:3;pointer-events:none}
+.swap{position:relative;height:0;z-index:3;pointer-events:none;overflow-x:clip}
+html{overflow-x:clip}
+#menu{overflow-x:clip}
 .swap i{position:absolute;left:-6%;right:-6%;bottom:0;height:clamp(44px,9vw,90px);background:var(--dark);border-radius:50% 50% 0 0/100% 100% 0 0;transform-origin:50% 100%;transform:scaleY(calc(1 - var(--p,0)));will-change:transform}
 .swap.to-light i{background:var(--light)}
 .swap::before{content:"";position:absolute;left:-6%;right:-6%;bottom:0;height:clamp(58px,12vw,118px);background:var(--red);border-radius:50% 50% 0 0/100% 100% 0 0;transform-origin:50% 100%;transform:scaleY(max(0,calc(1 - var(--p,0) * 1.45)))}
